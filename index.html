@@ -112,6 +112,11 @@
       margin-top: 30px;
     }
 
+    .terminal-line {
+      min-height: 24px;
+      white-space: pre-wrap;
+    }
+
     .cursor {
       display: inline-block;
       width: 8px;
@@ -170,12 +175,12 @@
       </div>
     </div>
 
-    <div class="terminal">
-      <div>> Initializing secure protocol...</div>
-      <div>> Scanning operative identity...</div>
-      <div>> Encryption status: ACTIVE</div>
-      <div>> Mission details: CLASSIFIED</div>
-      <div>> Awaiting authorization<span class="cursor"></span></div>
+    <div class="terminal" id="terminal">
+      <div class="terminal-line"></div>
+      <div class="terminal-line"></div>
+      <div class="terminal-line"></div>
+      <div class="terminal-line"></div>
+      <div class="terminal-line"></div>
     </div>
 
     <div class="footer">
@@ -217,6 +222,48 @@
 
     updateCountdown();
     setInterval(updateCountdown, 1000);
+
+    // ANIMATION DU TERMINAL
+    const messages = [
+      "> Initializing secure protocol...",
+      "> Scanning operative identity...",
+      "> Encryption status: ACTIVE",
+      "> Mission details: CLASSIFIED",
+      "> Awaiting authorization"
+    ];
+
+    const lines = document.querySelectorAll(".terminal-line");
+
+    let currentMessage = 0;
+
+    function typeMessage() {
+      if (currentMessage >= messages.length) {
+        const cursor = document.createElement("span");
+        cursor.className = "cursor";
+        lines[lines.length - 1].appendChild(cursor);
+        return;
+      }
+
+      const message = messages[currentMessage];
+      const line = lines[currentMessage];
+      let character = 0;
+
+      const typing = setInterval(() => {
+        line.textContent += message.charAt(character);
+        character++;
+
+        if (character >= message.length) {
+          clearInterval(typing);
+          currentMessage++;
+
+          setTimeout(typeMessage, 600);
+        }
+      }, 35);
+    }
+
+    // Petite pause avant le début de l'animation
+    setTimeout(typeMessage, 1000);
+
   </script>
 </body>
 </html>
