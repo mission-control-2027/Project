@@ -531,29 +531,35 @@ h1 {
     </section>
 
 
+
 <section class="personal-message" id="personalMessage">
-
-<strong>Mon choupi d'amour,</strong>
-
-Je sais que je ne suis pas toujours la personne qui t'encourage le plus à multiplier les activités, les séances de sport et tous les projets qui rythment ton quotidien. Il faut dire que toutes ces choses te prennent du temps, et que, de mon côté, je cherche toujours à en avoir davantage pour pouvoir en passer le plus possible avec toi.
-
-Mais tu le sais bien, la fan numéro un que tu pourras avoir dans ta vie, ce sera toujours moi. Je serai ta plus grande supportrice et je serai là pour t'encourager et te soutenir tout au long de ta vie.
-
-Parce que tes projets sont aussi un peu les miens et que le sport fait pleinement partie de toi, j'ai envie que ce cadeau soit une manière de te montrer que je peux aussi t'encourager à poursuivre tes ambitions et à aller au bout de tes projets. Que je ne suis pas simplement celle qui préférerait toujours te garder auprès d'elle plutôt que de te voir partir faire du sport !
-
-Au-delà de ce cadeau, j'aimerais aussi te dire à quel point j'admire la personne que tu es. Ta manière de prendre soin de toi, de ton corps, de faire attention à ton alimentation, de rester actif et de toujours chercher à te dépasser sont autant de qualités que j'apprécie énormément chez toi. J'aime aussi cette ambition qui t'anime, ton esprit compétiteur, toujours dans la bonne humeur, et cette joie de vivre qui te caractérise tant. Ce sont des choses qui font de toi une personne exceptionnelle et que j'espère te voir conserver tout au long de ta vie. Je te souhaite de continuer à avoir mille projets, de nourrir tes envies, de relever de nouveaux défis et de toujours garder cette belle énergie qui te rend si particulier. Et j'espère avoir la chance de partager encore de très nombreuses années à tes côtés, en te voyant t'épanouir dans tout ce que tu entreprendras.
-
-Je voudrais aussi profiter de cette occasion pour te remercier pour tout ce que tu m'apportes au quotidien. Pour ta douceur, ton amour, toutes tes attentions et tous ces petits moments que tu m'accordes. Je mesure la chance que j'ai de t'avoir à mes côtés et j'espère pouvoir continuer à t'apporter autant de bonheur que tu m'en apportes. Je t'aime profondément et je suis tellement heureuse de pouvoir construire tous ces beaux projets de vie avec toi.
-
-J'espère sincèrement que ce cadeau te plaira et qu'il te permettra de te donner les moyens de réaliser tes ambitions. Je serai bien évidemment là pour t'accompagner tout au long de cette aventure, t'encourager dans les moments plus difficiles et partager avec toi une partie de cette belle préparation. Je me réjouis déjà à l'idée de partager certains entraînements avec toi !
-
-Je te souhaite beaucoup de courage, de motivation et surtout beaucoup de plaisir dans ce nouveau projet.
-
-<strong>Je te donne rendez-vous le 3 juillet 2027 pour le triathlon de Genève !</strong>
-
-<strong>Je t'aime fort ❤️</strong>
-
+    <div id="typedMessage"></div>
+    <span class="cursor" id="messageCursor"></span>
 </section>
+
+<div id="messageSource" style="display:none;">
+
+<p><strong>Mon choupi d'amour,</strong></p>
+
+<p>Je sais que je ne suis pas toujours la personne qui t'encourage le plus à multiplier les activités, les séances de sport et tous les projets qui rythment ton quotidien. Il faut dire que toutes ces choses te prennent du temps, et que, de mon côté, je cherche toujours à en avoir davantage pour pouvoir en passer le plus possible avec toi.</p>
+
+<p>Mais tu le sais bien, la fan numéro un que tu pourras avoir dans ta vie, ce sera toujours moi. Je serai ta plus grande supportrice et je serai là pour t'encourager et te soutenir tout au long de ta vie.</p>
+
+<p>Parce que tes projets sont aussi un peu les miens et que le sport fait pleinement partie de toi, j'ai envie que ce cadeau soit une manière de te montrer que je peux aussi t'encourager à poursuivre tes ambitions et à aller au bout de tes projets. Que je ne suis pas simplement celle qui préférerait toujours te garder auprès d'elle plutôt que de te voir partir faire du sport !</p>
+
+<p>Au-delà de ce cadeau, j'aimerais aussi te dire à quel point j'admire la personne que tu es. Ta manière de prendre soin de toi, de ton corps, de faire attention à ton alimentation, de rester actif et de toujours chercher à te dépasser sont autant de qualités que j'apprécie énormément chez toi. J'aime aussi cette ambition qui t'anime, ton esprit compétiteur, toujours dans la bonne humeur, et cette joie de vivre qui te caractérise tant. Ce sont des choses qui font de toi une personne exceptionnelle et que j'espère te voir conserver tout au long de ta vie. Je te souhaite de continuer à avoir mille projets, de nourrir tes envies, de relever de nouveaux défis et de toujours garder cette belle énergie qui te rend si particulier. Et j'espère avoir la chance de partager encore de très nombreuses années à tes côtés, en te voyant t'épanouir dans tout ce que tu entreprendras.</p>
+
+<p>Je voudrais aussi profiter de cette occasion pour te remercier pour tout ce que tu m'apportes au quotidien. Pour ta douceur, ton amour, toutes tes attentions et tous ces petits moments que tu m'accordes. Je mesure la chance que j'ai de t'avoir à mes côtés et j'espère pouvoir continuer à t'apporter autant de bonheur que tu m'en apportes. Je t'aime profondément et je suis tellement heureuse de pouvoir construire tous ces beaux projets de vie avec toi.</p>
+
+<p>J'espère sincèrement que ce cadeau te plaira et qu'il te permettra de te donner les moyens de réaliser tes ambitions. Je serai bien évidemment là pour t'accompagner tout au long de cette aventure, t'encourager dans les moments plus difficiles et partager avec toi une partie de cette belle préparation. Je me réjouis déjà à l'idée de partager certains entraînements avec toi !</p>
+
+<p>Je te souhaite beaucoup de courage, de motivation et surtout beaucoup de plaisir dans ce nouveau projet.</p>
+
+<p><strong>Je te donne rendez-vous le 3 juillet 2027 pour le triathlon de Genève !</strong></p>
+
+<p><strong>Je t'aime fort ❤️</strong></p>
+
+</div>
 
 
     <div class="footer">
@@ -732,19 +738,132 @@ function requestAccess() {
 // OUVERTURE DU MESSAGE PERSONNEL
 // ==================================================
 
+
 function openMessage() {
 
     const personalMessage =
         document.getElementById("personalMessage");
 
+    const typedMessage =
+        document.getElementById("typedMessage");
+
+    const messageCursor =
+        document.getElementById("messageCursor");
+
+    const messageSource =
+        document.getElementById("messageSource");
+
+    // Évite de relancer l'écriture si on reclique
+    if (personalMessage.dataset.started === "true") {
+        return;
+    }
+
+    personalMessage.dataset.started = "true";
     personalMessage.style.display = "block";
+
+    // Récupère le texte et les paragraphes
+    const paragraphs = Array.from(messageSource.children);
+
+    let paragraphIndex = 0;
+    let characterIndex = 0;
+    let currentParagraph = null;
 
     personalMessage.scrollIntoView({
         behavior: "smooth",
-        block: "nearest"
+        block: "start"
     });
 
+    function typeNextCharacter() {
+
+        if (paragraphIndex >= paragraphs.length) {
+            messageCursor.style.display = "none";
+            return;
+        }
+
+        const sourceParagraph = paragraphs[paragraphIndex];
+
+        if (!currentParagraph) {
+            currentParagraph = document.createElement("p");
+            typedMessage.appendChild(currentParagraph);
+        }
+
+        const sourceHTML = sourceParagraph.innerHTML;
+        const plainText = sourceParagraph.textContent;
+
+        if (characterIndex < plainText.length) {
+
+            // Conserve le gras et les autres éléments HTML
+            const temporary = document.createElement("div");
+            temporary.innerHTML = sourceHTML;
+
+            let remaining = characterIndex + 1;
+            const output = document.createDocumentFragment();
+
+            function copyPartial(node, destination) {
+
+                if (node.nodeType === Node.TEXT_NODE) {
+
+                    const amount = Math.min(remaining, node.textContent.length);
+
+                    if (amount > 0) {
+                        destination.appendChild(
+                            document.createTextNode(
+                                node.textContent.slice(0, amount)
+                            )
+                        );
+                        remaining -= amount;
+                    }
+
+                } else if (node.nodeType === Node.ELEMENT_NODE) {
+
+                    if (remaining > 0) {
+                        const clone = node.cloneNode(false);
+
+                        Array.from(node.childNodes).forEach(child => {
+                            if (remaining > 0) {
+                                copyPartial(child, clone);
+                            }
+                        });
+
+                        destination.appendChild(clone);
+                    }
+                }
+            }
+
+            Array.from(temporary.childNodes).forEach(node => {
+                if (remaining > 0) {
+                    copyPartial(node, output);
+                }
+            });
+
+            currentParagraph.innerHTML = "";
+            currentParagraph.appendChild(output);
+
+            characterIndex++;
+
+            // Défilement progressif pendant l'écriture
+            if (characterIndex % 12 === 0) {
+                window.scrollTo({
+                    top: document.body.scrollHeight,
+                    behavior: "smooth"
+                });
+            }
+
+            setTimeout(typeNextCharacter, 18);
+
+        } else {
+
+            paragraphIndex++;
+            characterIndex = 0;
+            currentParagraph = null;
+
+            setTimeout(typeNextCharacter, 350);
+        }
+    }
+
+    typeNextCharacter();
 }
+
 
 </script>
 
