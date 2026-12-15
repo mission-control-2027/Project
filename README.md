@@ -545,7 +545,7 @@ h1 {
 
 <p>Mais tu le sais bien, la fan numéro un que tu pourras avoir dans ta vie, ce sera toujours moi. Je serai ta plus grande supportrice et je serai là pour t'encourager et te soutenir tout au long de ta vie.</p>
 
-<p>Parce que tes projets sont aussi un peu les miens et que le sport fait pleinement partie de toi, j'ai envie que ce cadeau soit une manière de te montrer que je peux aussi t'encourager à poursuivre tes ambitions et à aller au bout de tes projets. Que je ne suis pas simplement celle qui préférerait toujours te garder auprès d'elle plutôt que de te voir partir faire du sport !</p>
+<p>Parce que tes projets sont aussi les miens et parce que le sport fait pleinement partie de toi, j'ai envie que ce cadeau soit une manière de te montrer que je peux aussi t'encourager à poursuivre tes ambitions et à aller au bout de tes projets.</p>
 
 <p>Au-delà de ce cadeau, j'aimerais aussi te dire à quel point j'admire la personne que tu es. Ta manière de prendre soin de toi, de ton corps, de faire attention à ton alimentation, de rester actif et de toujours chercher à te dépasser sont autant de qualités que j'apprécie énormément chez toi. J'aime aussi cette ambition qui t'anime, ton esprit compétiteur, toujours dans la bonne humeur, et cette joie de vivre qui te caractérise tant. Ce sont des choses qui font de toi une personne exceptionnelle et que j'espère te voir conserver tout au long de ta vie. Je te souhaite de continuer à avoir mille projets, de nourrir tes envies, de relever de nouveaux défis et de toujours garder cette belle énergie qui te rend si particulier. Et j'espère avoir la chance de partager encore de très nombreuses années à tes côtés, en te voyant t'épanouir dans tout ce que tu entreprendras.</p>
 
@@ -555,7 +555,7 @@ h1 {
 
 <p>Je te souhaite beaucoup de courage, de motivation et surtout beaucoup de plaisir dans ce nouveau projet.</p>
 
-<p><strong>Je te donne rendez-vous le 3 juillet 2027 pour le triathlon de Genève !</strong></p>
+<p><strong>Je te donne rendez-vous le 3 juillet 2027 pour LE TRIATHLON DE GENÈVE !</strong></p>
 
 <p><strong>Je t'aime fort ❤️</strong></p>
 
@@ -584,7 +584,7 @@ const target = Date.UTC(2027, 6, 2, 22, 0, 0);
 // ==================================================
 
 const authorizationDate =
-    new Date("2026-12-11T00:00:00+00:00").getTime();
+    new Date("2026-12-25T00:00:00+00:00").getTime();
 
 
 // ==================================================
