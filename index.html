@@ -2,949 +2,732 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PROJECT 2027</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PROJECT 2027</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+<style>
+* {
+    box-sizing: border-box;
+}
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background: #030806;
-      color: #39ff88;
-      font-family: "Courier New", monospace;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 25px;
-      overflow-x: hidden;
-    }
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #030806;
+    color: #39ff88;
+    font-family: "Courier New", monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 15px;
+    overflow-x: hidden;
+}
 
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background: repeating-linear-gradient(
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
         transparent 0px,
-        rgba(57, 255, 136, 0.035) 1px,
+        rgba(57, 255, 136, 0.025) 1px,
         transparent 2px,
         transparent 4px
-      );
-      pointer-events: none;
-      z-index: 0;
-    }
+    );
+    pointer-events: none;
+    z-index: 5;
+}
 
+.scanline {
+    position: fixed;
+    top: -100%;
+    left: 0;
+    width: 100%;
+    height: 100px;
+    background: linear-gradient(
+        transparent,
+        rgba(57, 255, 136, 0.06),
+        transparent
+    );
+    animation: scan 7s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes scan {
+    to {
+        top: 100%;
+    }
+}
+
+.container {
+    width: 100%;
+    max-width: 760px;
+    border: 1px solid rgba(57, 255, 136, 0.45);
+    padding: 35px 30px;
+    box-shadow:
+        0 0 25px rgba(57, 255, 136, 0.08),
+        inset 0 0 25px rgba(57, 255, 136, 0.025);
+    position: relative;
+    z-index: 2;
+}
+
+.top-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: rgba(57, 255, 136, 0.55);
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: clamp(30px, 7vw, 55px);
+    text-align: center;
+    letter-spacing: 5px;
+    margin: 0 0 10px;
+    text-shadow: 0 0 15px rgba(57, 255, 136, 0.5);
+    animation: glitch 4s infinite;
+}
+
+@keyframes glitch {
+    0%, 94%, 100% {
+        transform: translate(0);
+    }
+    95% {
+        transform: translate(2px, -1px);
+    }
+    96% {
+        transform: translate(-2px, 1px);
+    }
+    97% {
+        transform: translate(1px, 0);
+    }
+}
+
+.subtitle {
+    text-align: center;
+    color: rgba(57, 255, 136, 0.6);
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 40px;
+}
+
+.section-title {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: rgba(57, 255, 136, 0.7);
+    margin-bottom: 15px;
+}
+
+.countdown-box {
+    border: 1px solid rgba(57, 255, 136, 0.25);
+    padding: 25px 15px;
+    margin-bottom: 35px;
+    text-align: center;
+    background: rgba(57, 255, 136, 0.025);
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.time-unit {
+    min-width: 75px;
+}
+
+.time-number {
+    display: block;
+    font-size: clamp(27px, 6vw, 40px);
+    font-weight: bold;
+    text-shadow: 0 0 12px rgba(57, 255, 136, 0.5);
+}
+
+.time-label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: rgba(57, 255, 136, 0.55);
+    margin-top: 8px;
+}
+
+.timezone {
+    margin-top: 20px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: rgba(57, 255, 136, 0.45);
+}
+
+.progress-area {
+    margin-bottom: 35px;
+}
+
+.progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: rgba(57, 255, 136, 0.6);
+    margin-bottom: 8px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 5px;
+    border: 1px solid rgba(57, 255, 136, 0.3);
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #39ff88;
+    box-shadow: 0 0 10px #39ff88;
+    animation: loading 4s ease-in-out forwards;
+}
+
+@keyframes loading {
+    to {
+        width: 100%;
+    }
+}
+
+.terminal {
+    border: 1px solid rgba(57, 255, 136, 0.25);
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.3);
+    min-height: 190px;
+}
+
+.terminal-header {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: rgba(57, 255, 136, 0.45);
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(57, 255, 136, 0.15);
+    margin-bottom: 15px;
+}
+
+.terminal-lines {
+    font-size: 13px;
+    line-height: 2;
+    min-height: 115px;
+}
+
+.terminal-line {
+    min-height: 25px;
+}
+
+.cursor {
+    display: inline-block;
+    width: 8px;
+    height: 14px;
+    background: #39ff88;
+    margin-left: 4px;
+    vertical-align: middle;
+    animation: blink 1s steps(2, start) infinite;
+}
+
+@keyframes blink {
+    to {
+        visibility: hidden;
+    }
+}
+
+.access-area {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+    min-height: 45px;
+}
+
+.request-button {
+    background: transparent;
+    border: 1px solid #39ff88;
+    color: #39ff88;
+    font-family: inherit;
+    font-size: 12px;
+    letter-spacing: 2px;
+    padding: 13px 20px;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: background 0.3s, color 0.3s, opacity 0.5s;
+}
+
+.request-button.ready {
+    opacity: 1;
+    visibility: visible;
+    animation: subtleBlink 3s ease-in-out infinite;
+}
+
+.request-button:hover {
+    background: #39ff88;
+    color: #030806;
+}
+
+@keyframes subtleBlink {
+    0%, 100% {
+        box-shadow: 0 0 8px rgba(57, 255, 136, 0.08);
+    }
+    50% {
+        box-shadow: 0 0 13px rgba(57, 255, 136, 0.22);
+    }
+}
+
+.response-panel {
+    display: none;
+    margin-top: 30px;
+    padding: 25px 20px;
+    text-align: center;
+    animation: appear 0.6s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.denied-panel {
+    border: 1px solid #ff4545;
+    color: #ff4545;
+    background: rgba(255, 0, 0, 0.035);
+}
+
+.granted-panel {
+    border: 1px solid #39ff88;
+    color: #39ff88;
+    background: rgba(57, 255, 136, 0.035);
+}
+
+.panel-title {
+    font-size: 21px;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+    text-shadow: 0 0 12px currentColor;
+}
+
+.panel-text {
+    font-size: 12px;
+    line-height: 2;
+    letter-spacing: 1px;
+}
+
+.panel-date {
+    margin-top: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.message-button {
+    margin-top: 25px;
+    background: transparent;
+    border: 1px solid #39ff88;
+    color: #39ff88;
+    font-family: inherit;
+    font-size: 11px;
+    letter-spacing: 2px;
+    padding: 13px 18px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.message-button:hover {
+    background: #39ff88;
+    color: #030806;
+}
+
+.personal-message {
+    display: none;
+    margin-top: 25px;
+    padding: 25px 20px;
+    border: 1px dashed rgba(57, 255, 136, 0.5);
+    color: #39ff88;
+    font-size: 13px;
+    line-height: 2;
+    text-align: left;
+    white-space: pre-line;
+    animation: appear 0.6s ease;
+}
+
+.footer {
+    margin-top: 35px;
+    text-align: center;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: rgba(57, 255, 136, 0.3);
+}
+
+@media (max-width: 500px) {
     .container {
-      width: 100%;
-      max-width: 720px;
-      border: 1px solid #176b3d;
-      padding: 35px 25px;
-      background: rgba(0, 12, 6, 0.96);
-      box-shadow: 0 0 35px rgba(0, 255, 100, 0.12);
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-      z-index: 1;
-    }
-
-    /* SCANNER */
-
-    .scanner {
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 0;
-      height: 2px;
-      background: #39ff88;
-      box-shadow: 0 0 10px #39ff88, 0 0 25px #39ff88;
-      opacity: 0;
-      pointer-events: none;
-      z-index: 5;
-    }
-
-    .scanner.active {
-      opacity: 1;
-      animation: scan 3s linear 2;
-    }
-
-    @keyframes scan {
-      0% { top: 0; opacity: 0; }
-      10% { opacity: 1; }
-      90% { opacity: 1; }
-      100% { top: 100%; opacity: 0; }
-    }
-
-    .top {
-      font-size: 12px;
-      letter-spacing: 3px;
-      color: #6abf8b;
-      margin-bottom: 35px;
-    }
-
-    h1 {
-      font-size: clamp(25px, 6vw, 42px);
-      letter-spacing: 5px;
-      margin: 0 0 12px;
-      text-shadow: 0 0 15px #39ff88;
-    }
-
-    h1.glitch {
-      animation: glitch 0.8s steps(2, end) 2;
-    }
-
-    @keyframes glitch {
-      0%, 100% {
-        transform: translateX(0);
-        text-shadow: 0 0 15px #39ff88;
-      }
-      20% {
-        transform: translateX(-2px);
-        text-shadow: 2px 0 white, -2px 0 #00ff88;
-      }
-      40% {
-        transform: translateX(2px);
-        text-shadow: -2px 0 white, 2px 0 #00ff88;
-      }
-      60% { transform: translateX(-1px); }
-      80% { transform: translateX(1px); }
-    }
-
-    .identity {
-      font-size: 14px;
-      letter-spacing: 3px;
-      margin: 25px 0;
+        padding: 25px 17px;
     }
 
     .countdown {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin: 35px 0;
+        gap: 15px 8px;
     }
 
-    .unit {
-      border: 1px solid #176b3d;
-      min-width: 105px;
-      padding: 18px 12px;
-      background: rgba(0, 255, 100, 0.035);
+    .time-unit {
+        min-width: 65px;
     }
-
-    .number {
-      font-size: clamp(30px, 7vw, 42px);
-      text-shadow: 0 0 12px #39ff88;
-    }
-
-    .label {
-      font-size: 10px;
-      letter-spacing: 2px;
-      margin-top: 10px;
-      color: #80c99d;
-    }
-
-    /* BARRE DE CHARGEMENT */
-
-    .loading-area {
-      margin: 25px auto 30px;
-      max-width: 420px;
-      text-align: left;
-    }
-
-    .loading-text {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 10px;
-      letter-spacing: 1px;
-      color: #75bd8e;
-      margin-bottom: 9px;
-    }
-
-    .loading-track {
-      height: 5px;
-      border: 1px solid #176b3d;
-      background: rgba(0, 255, 100, 0.05);
-      overflow: hidden;
-    }
-
-    .loading-bar {
-      width: 0%;
-      height: 100%;
-      background: #39ff88;
-      box-shadow: 0 0 12px #39ff88;
-      transition: width 0.08s linear;
-    }
-
-    /* TERMINAL ET BOUTON */
 
     .terminal {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 18px;
-      text-align: left;
-      border-top: 1px solid #176b3d;
-      padding-top: 20px;
-      margin-top: 30px;
+        padding: 15px;
     }
 
     .terminal-lines {
-      flex: 1;
-      min-width: 0;
-      color: #75bd8e;
-      font-size: 12px;
-      line-height: 2;
+        font-size: 11px;
     }
 
-    .terminal-line {
-      min-height: 24px;
-      white-space: pre-wrap;
-      overflow-wrap: anywhere;
-    }
-
-    .cursor {
-      display: inline-block;
-      width: 8px;
-      height: 14px;
-      background: #39ff88;
-      vertical-align: middle;
-      animation: blink 1s infinite;
-      box-shadow: 0 0 8px #39ff88;
+    .access-area {
+        justify-content: center;
     }
 
     .request-button {
-      flex-shrink: 0;
-      padding: 17px 12px;
-      border: 1px solid #39ff88;
-      background: rgba(0, 255, 100, 0.07);
-      color: #39ff88;
-      font-family: "Courier New", monospace;
-      font-size: 11px;
-      font-weight: bold;
-      letter-spacing: 1px;
-      cursor: pointer;
-      box-shadow: 0 0 12px rgba(57, 255, 136, 0.12);
-      transition: all 0.3s ease;
+        width: 100%;
     }
-
-    .request-button:hover {
-      background: #39ff88;
-      color: #030806;
-      box-shadow: 0 0 20px #39ff88;
-    }
-
-    /* MESSAGE ACCESS DENIED / GRANTED */
-
-    .access-panel {
-      display: none;
-      margin-top: 30px;
-      padding: 25px 18px;
-      animation: panelAppear 0.6s ease both;
-    }
-
-    .access-panel.visible {
-      display: block;
-    }
-
-    .access-panel.denied {
-      border: 2px solid #ff4545;
-      background: rgba(35, 0, 0, 0.55);
-      box-shadow: 0 0 25px rgba(255, 59, 59, 0.18);
-      color: #ff7777;
-    }
-
-    .access-panel.granted {
-      border: 2px solid #39ff88;
-      background: rgba(0, 35, 15, 0.55);
-      box-shadow: 0 0 25px rgba(57, 255, 136, 0.18);
-      color: #80c99d;
-    }
-
-    .access-panel.denied .panel-title {
-      color: #ff4545;
-      text-shadow: 0 0 15px #ff4545;
-    }
-
-    .access-panel.granted .panel-title {
-      color: #39ff88;
-      text-shadow: 0 0 15px #39ff88;
-    }
-
-    .panel-icon {
-      font-size: 30px;
-      margin-bottom: 12px;
-    }
-
-    .panel-heading {
-      font-size: 11px;
-      letter-spacing: 3px;
-      margin-bottom: 15px;
-    }
-
-    .panel-title {
-      font-size: clamp(25px, 6vw, 36px);
-      margin: 10px 0 20px;
-      letter-spacing: 2px;
-      overflow-wrap: anywhere;
-    }
-
-    .panel-text {
-      font-size: 12px;
-      line-height: 2;
-      margin: 8px 0;
-    }
-
-    .panel-date {
-      font-size: 19px;
-      font-weight: bold;
-      letter-spacing: 2px;
-      margin: 18px 0;
-    }
-
-    .retry-note {
-      font-size: 10px;
-      letter-spacing: 1px;
-      margin-top: 20px;
-    }
-
-    /* BOUTON DU MESSAGE SECRET */
-
-    .secret-button {
-      display: none;
-      margin: 25px auto 0;
-      padding: 17px 20px;
-      width: 100%;
-      max-width: 340px;
-      border: 1px solid #39ff88;
-      background: rgba(0, 255, 100, 0.08);
-      color: #39ff88;
-      font-family: "Courier New", monospace;
-      font-size: 12px;
-      font-weight: bold;
-      letter-spacing: 1px;
-      cursor: pointer;
-      transition: all 0.3s ease;
-    }
-
-    .secret-button.visible {
-      display: block;
-      animation: panelAppear 0.7s ease both;
-    }
-
-    .secret-button:hover {
-      background: #39ff88;
-      color: #030806;
-      box-shadow: 0 0 22px #39ff88;
-    }
-
-    /* MESSAGE PERSONNEL */
-
-    .secret-message {
-      display: none;
-      margin-top: 25px;
-      padding: 25px 20px;
-      border: 1px solid #39ff88;
-      background: rgba(0, 20, 8, 0.8);
-      box-shadow: 0 0 25px rgba(57, 255, 136, 0.12);
-      animation: panelAppear 0.8s ease both;
-      text-align: left;
-    }
-
-    .secret-message.visible {
-      display: block;
-    }
-
-    .secret-message h2 {
-      text-align: center;
-      font-size: 19px;
-      color: #39ff88;
-      letter-spacing: 2px;
-      margin: 0 0 25px;
-    }
-
-    .personal-text {
-      font-size: 13px;
-      line-height: 2;
-      color: #b1e9c5;
-      white-space: pre-wrap;
-      overflow-wrap: anywhere;
-    }
-
-    .close-button {
-      display: block;
-      margin: 25px auto 0;
-      padding: 10px 18px;
-      border: 1px solid #397c52;
-      background: transparent;
-      color: #80c99d;
-      font-family: "Courier New", monospace;
-      font-size: 11px;
-      cursor: pointer;
-    }
-
-    .close-button:hover {
-      border-color: #39ff88;
-      color: #39ff88;
-    }
-
-    .footer {
-      margin-top: 30px;
-      font-size: 10px;
-      color: #397c52;
-      letter-spacing: 2px;
-    }
-
-    @keyframes blink {
-      50% { opacity: 0; }
-    }
-
-    @keyframes panelAppear {
-      from {
-        opacity: 0;
-        transform: translateY(12px) scale(0.98);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    /* PETITS ECRANS */
-
-    @media (max-width: 480px) {
-      body {
-        padding: 12px;
-        align-items: flex-start;
-      }
-
-      .container {
-        padding: 28px 15px;
-        margin: 10px 0;
-      }
-
-      .terminal {
-        gap: 10px;
-      }
-
-      .terminal-lines {
-        font-size: 10px;
-      }
-
-      .request-button {
-        padding: 13px 8px;
-        font-size: 9px;
-        letter-spacing: 0;
-      }
-
-      .unit {
-        min-width: 85px;
-        padding: 14px 8px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        scroll-behavior: auto !important;
-      }
-    }
-  </style>
+}
+</style>
 </head>
 
 <body>
 
-  <main class="container">
+<div class="scanline"></div>
 
-    <div class="scanner" id="scanner"></div>
+<main class="container">
 
-    <div class="top">SECURE CONNECTION // ENCRYPTED</div>
-
-    <h1 id="title">PROJECT 2027</h1>
-
-    <div class="identity">
-      OPERATIVE-2027
+    <div class="top-label">
+        SECURE CONNECTION // ENCRYPTED CHANNEL
     </div>
 
-    <!-- COMPTE A REBOURS : NE PAS MODIFIER -->
+    <h1>PROJECT 2027</h1>
 
-    <div class="countdown">
-
-      <div class="unit">
-        <div class="number" id="days">---</div>
-        <div class="label">DAYS</div>
-      </div>
-
-      <div class="unit">
-        <div class="number" id="hours">--</div>
-        <div class="label">HOURS</div>
-      </div>
-
-      <div class="unit">
-        <div class="number" id="minutes">--</div>
-        <div class="label">MINUTES</div>
-      </div>
-
-      <div class="unit">
-        <div class="number" id="seconds">--</div>
-        <div class="label">SECONDS</div>
-      </div>
-
+    <div class="subtitle">
+        A NEW MISSION IS APPROACHING
     </div>
 
-    <!-- BARRE DE CHARGEMENT -->
-
-    <div class="loading-area">
-
-      <div class="loading-text">
-        <span>ESTABLISHING SECURE CONNECTION...</span>
-        <span id="percentage">0%</span>
-      </div>
-
-      <div class="loading-track">
-        <div class="loading-bar" id="loadingBar"></div>
-      </div>
-
+    <div class="section-title">
+        // TEMPORAL COUNTDOWN
     </div>
 
-    <!-- TERMINAL ET BOUTON -->
+    <section class="countdown-box">
 
-    <div class="terminal">
+        <div class="countdown">
+            <div class="time-unit">
+                <span class="time-number" id="days">000</span>
+                <span class="time-label">DAYS</span>
+            </div>
 
-      <div class="terminal-lines">
+            <div class="time-unit">
+                <span class="time-number" id="hours">00</span>
+                <span class="time-label">HOURS</span>
+            </div>
 
-        <div class="terminal-line"></div>
-        <div class="terminal-line"></div>
-        <div class="terminal-line"></div>
-        <div class="terminal-line"></div>
-        <div class="terminal-line"></div>
+            <div class="time-unit">
+                <span class="time-number" id="minutes">00</span>
+                <span class="time-label">MINUTES</span>
+            </div>
 
-      </div>
+            <div class="time-unit">
+                <span class="time-number" id="seconds">00</span>
+                <span class="time-label">SECONDS</span>
+            </div>
+        </div>
 
-      <button class="request-button" id="requestButton">
-        REQUEST<br>ACCESS
-      </button>
+        <div class="timezone">
+            TARGET TIMEZONE: GENEVA // SWITZERLAND
+        </div>
 
+    </section>
+
+    <section class="progress-area">
+        <div class="progress-label">
+            <span>SYSTEM INITIALIZATION</span>
+            <span>100%</span>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill"></div>
+        </div>
+    </section>
+
+    <section class="terminal">
+
+        <div class="terminal-header">
+            &gt; SECURE TERMINAL // SYSTEM LOG
+        </div>
+
+        <div class="terminal-lines" id="terminalLines"></div>
+
+    </section>
+
+    <div class="access-area">
+        <button
+            class="request-button"
+            id="requestButton"
+            onclick="requestAccess()"
+        >
+            REQUEST ACCESS
+        </button>
     </div>
 
-    <!-- MESSAGE ROUGE OU VERT -->
+    <section class="response-panel denied-panel" id="deniedPanel">
 
-    <div class="access-panel" id="accessPanel">
+        <div class="panel-title">
+            ACCESS DENIED
+        </div>
 
-      <div class="panel-icon" id="panelIcon"></div>
+        <div class="panel-text">
+            SECURITY ALERT // REQUEST REJECTED<br>
+            CLASSIFIED INFORMATION IS STILL ENCRYPTED<br>
+            AUTHORIZATION NOT YET AVAILABLE
+        </div>
 
-      <div class="panel-heading" id="panelHeading"></div>
+        <div class="panel-date">
+            25.12.2026 — 00:00
+        </div>
 
-      <h2 class="panel-title" id="panelTitle"></h2>
+        <div class="panel-text" style="margin-top:15px;">
+            ACCESS AVAILABLE AT MIDNIGHT<br>
+            // LISBON TIME
+        </div>
 
-      <div class="panel-text" id="panelText"></div>
+    </section>
 
-      <div class="panel-date" id="panelDate"></div>
+    <section class="response-panel granted-panel" id="grantedPanel">
 
-      <div class="retry-note" id="panelNote"></div>
+        <div class="panel-title">
+            ACCESS GRANTED
+        </div>
 
-      <!-- CE BOUTON APPARAIT UNIQUEMENT APRES AUTORISATION -->
+        <div class="panel-text">
+            SYSTEM AUTHORIZATION: CONFIRMED<br>
+            CHRISTMAS PROTOCOL: ACTIVATED<br>
+            CLASSIFIED INFORMATION: UNLOCKED
+        </div>
 
-      <button class="secret-button" id="secretButton">
-        OPEN CLASSIFIED MESSAGE
-      </button>
+        <div class="panel-date">
+            THE MISSION CAN BEGIN.
+        </div>
 
-    </div>
+        <div class="panel-text" style="margin-top:12px;">
+            WELCOME, OPERATIVE.
+        </div>
 
-    <!-- MESSAGE PERSONNEL A PERSONNALISER PLUS TARD -->
+        <button
+            class="message-button"
+            onclick="openMessage()"
+        >
+            OPEN CLASSIFIED MESSAGE
+        </button>
 
-    <div class="secret-message" id="secretMessage">
+    </section>
 
-      <h2>CLASSIFIED MESSAGE</h2>
-
-      <div class="personal-text" id="personalText">
+    <section class="personal-message" id="personalMessage">
 YOUR PERSONAL MESSAGE WILL BE ADDED HERE.
 
 This is where your Christmas surprise will appear.
 
 We will replace this text with your own personal message later.
-      </div>
-
-      <button class="close-button" id="closeMessage">
-        CLOSE MESSAGE
-      </button>
-
-    </div>
+    </section>
 
     <div class="footer">
-      UNAUTHORIZED ACCESS IS PROHIBITED
+        END OF TRANSMISSION // PROJECT 2027
     </div>
 
-  </main>
+</main>
 
-  <script>
+<script>
 
-    // ==========================================
-    // 1. COMPTE A REBOURS
-    // 3 JUILLET 2027 A MINUIT, HEURE DE GENEVE
-    // ==========================================
+// ==================================================
+// DATE DU COMPTE À REBOURS — NE PAS MODIFIER
+// 3 JUILLET 2027 À MINUIT, HEURE DE GENÈVE
+// ==================================================
 
-    const target = Date.UTC(2027, 6, 2, 22, 0, 0);
+const target = Date.UTC(2027, 6, 2, 22, 0, 0);
 
-    function updateCountdown() {
 
-      const now = Date.now();
-      const distance = target - now;
+// ==================================================
+// DATE DE DÉBLOCAGE DE L'ACCÈS
+// 25 DÉCEMBRE 2026 À MINUIT, HEURE DE LISBONNE
+// ==================================================
 
-      if (distance <= 0) {
+const authorizationDate =
+    new Date("2026-12-25T00:00:00+00:00").getTime();
 
+
+// ==================================================
+// COMPTE À REBOURS
+// ==================================================
+
+function updateCountdown() {
+
+    const now = Date.now();
+    const difference = target - now;
+
+    if (difference <= 0) {
         document.getElementById("days").textContent = "000";
         document.getElementById("hours").textContent = "00";
         document.getElementById("minutes").textContent = "00";
         document.getElementById("seconds").textContent = "00";
-
         return;
-      }
+    }
 
-      const days = Math.floor(
-        distance / (1000 * 60 * 60 * 24)
-      );
+    const days = Math.floor(
+        difference / (1000 * 60 * 60 * 24)
+    );
 
-      const hours = Math.floor(
-        (distance / (1000 * 60 * 60)) % 24
-      );
+    const hours = Math.floor(
+        (difference / (1000 * 60 * 60)) % 24
+    );
 
-      const minutes = Math.floor(
-        (distance / (1000 * 60)) % 60
-      );
+    const minutes = Math.floor(
+        (difference / (1000 * 60)) % 60
+    );
 
-      const seconds = Math.floor(
-        (distance / 1000) % 60
-      );
+    const seconds = Math.floor(
+        (difference / 1000) % 60
+    );
 
-      document.getElementById("days").textContent =
+    document.getElementById("days").textContent =
         String(days).padStart(3, "0");
 
-      document.getElementById("hours").textContent =
+    document.getElementById("hours").textContent =
         String(hours).padStart(2, "0");
 
-      document.getElementById("minutes").textContent =
+    document.getElementById("minutes").textContent =
         String(minutes).padStart(2, "0");
 
-      document.getElementById("seconds").textContent =
+    document.getElementById("seconds").textContent =
         String(seconds).padStart(2, "0");
-    }
+}
 
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
-
-
-    // ==========================================
-    // 2. DATE D'AUTORISATION
-    // 25 DECEMBRE 2026 A 00H00
-    // HEURE DE LISBONNE (UTC+0 EN DECEMBRE)
-    // ==========================================
-
-    const authorizationDate =
-      new Date("2026-12-25T00:00:00+00:00").getTime();
+updateCountdown();
+setInterval(updateCountdown, 1000);
 
 
-    function isAccessGranted() {
+// ==================================================
+// ANIMATION DES CINQ PHRASES DU TERMINAL
+// ==================================================
 
-      return Date.now() >= authorizationDate;
+const messages = [
+    "> Initializing secure protocol...",
+    "> Scanning operative identity...",
+    "> Encryption status: ACTIVE",
+    "> Mission details: CLASSIFIED",
+    "> Awaiting authorization"
+];
 
-    }
+const terminalLines = document.getElementById("terminalLines");
+const requestButton = document.getElementById("requestButton");
 
+let currentMessage = 0;
 
-    // ==========================================
-    // 3. ANIMATIONS DE DEMARRAGE
-    // ==========================================
+function typeMessage() {
 
-    const title = document.getElementById("title");
-    const scanner = document.getElementById("scanner");
-    const loadingBar = document.getElementById("loadingBar");
-    const percentage = document.getElementById("percentage");
-
-    setTimeout(() => {
-      title.classList.add("glitch");
-    }, 300);
-
-    setTimeout(() => {
-      scanner.classList.add("active");
-    }, 500);
-
-    let progress = 0;
-
-    setTimeout(() => {
-
-      const loading = setInterval(() => {
-
-        progress++;
-
-        loadingBar.style.width = progress + "%";
-        percentage.textContent = progress + "%";
-
-        if (progress >= 100) {
-
-          clearInterval(loading);
-
-          setTimeout(() => {
-            startTerminal();
-          }, 400);
-
-        }
-
-      }, 25);
-
-    }, 1000);
-
-
-    // ==========================================
-    // 4. ANIMATION DU TERMINAL
-    // ==========================================
-
-    const messages = [
-
-      "> Initializing secure protocol...",
-      "> Scanning operative identity...",
-      "> Encryption status: ACTIVE",
-      "> Mission details: CLASSIFIED",
-      "> Awaiting authorization"
-
-    ];
-
-    const lines = document.querySelectorAll(".terminal-line");
-
-    let currentMessage = 0;
-
-    function startTerminal() {
-      typeMessage();
-    }
-
-    function typeMessage() {
-
-      if (currentMessage >= messages.length) {
+    if (currentMessage >= messages.length) {
 
         const cursor = document.createElement("span");
         cursor.className = "cursor";
 
-        lines[lines.length - 1].appendChild(cursor);
+        terminalLines.lastElementChild.appendChild(cursor);
+
+        // Le bouton apparaît après la cinquième phrase
+        setTimeout(() => {
+            requestButton.classList.add("ready");
+        }, 500);
 
         return;
-      }
-
-      const message = messages[currentMessage];
-      const line = lines[currentMessage];
-
-      let character = 0;
-
-      const typing = setInterval(() => {
-
-        line.textContent += message.charAt(character);
-        character++;
-
-        if (character >= message.length) {
-
-          clearInterval(typing);
-
-          currentMessage++;
-
-          setTimeout(typeMessage, 600);
-
-        }
-
-      }, 35);
-
     }
 
+    const line = document.createElement("div");
+    line.className = "terminal-line";
+    terminalLines.appendChild(line);
 
-    // ==========================================
-    // 5. BOUTON REQUEST ACCESS
-    // ==========================================
+    const message = messages[currentMessage];
+    let character = 0;
 
-    const requestButton =
-      document.getElementById("requestButton");
+    function typeCharacter() {
 
-    const accessPanel =
-      document.getElementById("accessPanel");
+        if (character < message.length) {
 
-    const panelIcon =
-      document.getElementById("panelIcon");
+            line.textContent += message.charAt(character);
+            character++;
 
-    const panelHeading =
-      document.getElementById("panelHeading");
+            setTimeout(typeCharacter, 35);
 
-    const panelTitle =
-      document.getElementById("panelTitle");
+        } else {
 
-    const panelText =
-      document.getElementById("panelText");
+            currentMessage++;
+            setTimeout(typeMessage, 350);
 
-    const panelDate =
-      document.getElementById("panelDate");
+        }
+    }
 
-    const panelNote =
-      document.getElementById("panelNote");
+    typeCharacter();
+}
 
-    const secretButton =
-      document.getElementById("secretButton");
 
+// ==================================================
+// DEMARRAGE DE L'ANIMATION DU TERMINAL
+// ==================================================
 
-    requestButton.addEventListener("click", function() {
+setTimeout(typeMessage, 800);
 
-      // Fermer un éventuel message personnel ouvert
 
-      document.getElementById("secretMessage")
-        .classList.remove("visible");
+// ==================================================
+// DEMANDE D'ACCÈS
+// ==================================================
 
-      // Réinitialiser les styles du panneau
+function requestAccess() {
 
-      accessPanel.classList.remove("denied", "granted");
+    const deniedPanel = document.getElementById("deniedPanel");
+    const grantedPanel = document.getElementById("grantedPanel");
+    const personalMessage = document.getElementById("personalMessage");
 
-      // L'accès est-il autorisé ?
+    // On masque les anciens panneaux
+    deniedPanel.style.display = "none";
+    grantedPanel.style.display = "none";
+    personalMessage.style.display = "none";
 
-      if (isAccessGranted()) {
+    // Vérification de la date de déblocage
+    if (Date.now() >= authorizationDate) {
 
-        // ==================================
-        // MODE VERT : ACCES AUTORISE
-        // ==================================
+        grantedPanel.style.display = "block";
 
-        accessPanel.classList.add("granted");
+    } else {
 
-        panelIcon.textContent = "✓";
+        deniedPanel.style.display = "block";
 
-        panelHeading.textContent =
-          "SYSTEM AUTHORIZATION";
+    }
+}
 
-        panelTitle.textContent =
-          "ACCESS GRANTED";
 
-        panelText.innerHTML =
-          "&gt; Authorization successfully received.<br>" +
-          "&gt; Christmas protocol activated.<br>" +
-          "&gt; Classified information unlocked.";
+// ==================================================
+// OUVERTURE DU MESSAGE PERSONNEL
+// ==================================================
 
-        panelDate.textContent =
-          "THE MISSION CAN BEGIN.";
+function openMessage() {
 
-        panelNote.textContent =
-          "WELCOME, OPERATIVE.";
+    const personalMessage =
+        document.getElementById("personalMessage");
 
-        // Afficher le bouton secret
+    personalMessage.style.display = "block";
 
-        secretButton.classList.add("visible");
-
-        // Effet scanner
-
-        scanner.classList.remove("active");
-
-        void scanner.offsetWidth;
-
-        scanner.classList.add("active");
-
-      } else {
-
-        // ==================================
-        // MODE ROUGE : ACCES REFUSE
-        // ==================================
-
-        accessPanel.classList.add("denied");
-
-        panelIcon.textContent = "⚠";
-
-        panelHeading.textContent =
-          "SECURITY ALERT";
-
-        panelTitle.textContent =
-          "ACCESS DENIED";
-
-        panelText.innerHTML =
-          "Your authorization request has been rejected.<br>" +
-          "The classified information remains encrypted.<br>" +
-          "Please return on the authorization date.";
-
-        panelDate.textContent =
-          "25.12.2026 — 00:00";
-
-        panelNote.textContent =
-          "ACCESS AVAILABLE AT MIDNIGHT // LISBON TIME";
-
-        // Cacher le bouton secret
-
-        secretButton.classList.remove("visible");
-
-        // Effet glitch sur l'alerte
-
-        accessPanel.style.animation = "none";
-
-        void accessPanel.offsetWidth;
-
-        accessPanel.style.animation =
-          "panelAppear 0.6s ease both";
-
-      }
-
-      // Afficher le panneau
-
-      accessPanel.classList.add("visible");
-
-      // Faire apparaître le panneau dans l'écran
-
-      setTimeout(() => {
-
-        accessPanel.scrollIntoView({
-          behavior: "smooth",
-          block: "nearest"
-        });
-
-      }, 100);
-
-    });
-
-
-    // ==========================================
-    // 6. BOUTON OPEN CLASSIFIED MESSAGE
-    // ==========================================
-
-    const secretMessage =
-      document.getElementById("secretMessage");
-
-    secretButton.addEventListener("click", function() {
-
-      // Vérification supplémentaire de la date
-
-      if (!isAccessGranted()) {
-
-        secretMessage.classList.remove("visible");
-
-        return;
-
-      }
-
-      // Afficher le message personnel
-
-      secretMessage.classList.add("visible");
-
-      secretMessage.scrollIntoView({
+    personalMessage.scrollIntoView({
         behavior: "smooth",
         block: "nearest"
-      });
-
     });
 
+}
 
-    // ==========================================
-    // 7. FERMER LE MESSAGE PERSONNEL
-    // ==========================================
-
-    document.getElementById("closeMessage")
-      .addEventListener("click", function() {
-
-        secretMessage.classList.remove("visible");
-
-      });
-
-
-  </script>
+</script>
 
 </body>
 </html>
