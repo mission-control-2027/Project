@@ -2,470 +2,732 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PROJECT 2027</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PROJECT 2027</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+<style>
+* {
+    box-sizing: border-box;
+}
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background: #030806;
-      color: #39ff88;
-      font-family: "Courier New", monospace;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 25px;
-      overflow: hidden;
-    }
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #030806;
+    color: #39ff88;
+    font-family: "Courier New", monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 15px;
+    overflow-x: hidden;
+}
 
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background: repeating-linear-gradient(
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
         transparent 0px,
-        rgba(57, 255, 136, 0.035) 1px,
+        rgba(57, 255, 136, 0.025) 1px,
         transparent 2px,
         transparent 4px
-      );
-      pointer-events: none;
-    }
+    );
+    pointer-events: none;
+    z-index: 5;
+}
 
-    .container {
-      width: 100%;
-      max-width: 720px;
-      border: 1px solid #176b3d;
-      padding: 35px 25px;
-      background: rgba(0, 12, 6, 0.94);
-      box-shadow: 0 0 35px rgba(0, 255, 100, 0.12);
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
+.scanline {
+    position: fixed;
+    top: -100%;
+    left: 0;
+    width: 100%;
+    height: 100px;
+    background: linear-gradient(
+        transparent,
+        rgba(57, 255, 136, 0.06),
+        transparent
+    );
+    animation: scan 7s linear infinite;
+    pointer-events: none;
+}
 
-    /* EFFET SCANNER */
-
-    .scanner {
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: -3px;
-      height: 2px;
-      background: #39ff88;
-      box-shadow:
-        0 0 10px #39ff88,
-        0 0 25px #39ff88;
-      opacity: 0;
-      pointer-events: none;
-      z-index: 5;
-    }
-
-    .scanner.active {
-      opacity: 1;
-      animation: scan 3s linear 2;
-    }
-
-    @keyframes scan {
-      0% {
-        top: 0;
-        opacity: 0;
-      }
-      10% {
-        opacity: 1;
-      }
-      90% {
-        opacity: 1;
-      }
-      100% {
+@keyframes scan {
+    to {
         top: 100%;
+    }
+}
+
+.container {
+    width: 100%;
+    max-width: 760px;
+    border: 1px solid rgba(57, 255, 136, 0.45);
+    padding: 35px 30px;
+    box-shadow:
+        0 0 25px rgba(57, 255, 136, 0.08),
+        inset 0 0 25px rgba(57, 255, 136, 0.025);
+    position: relative;
+    z-index: 2;
+}
+
+.top-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: rgba(57, 255, 136, 0.55);
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: clamp(30px, 7vw, 55px);
+    text-align: center;
+    letter-spacing: 5px;
+    margin: 0 0 10px;
+    text-shadow: 0 0 15px rgba(57, 255, 136, 0.5);
+    animation: glitch 4s infinite;
+}
+
+@keyframes glitch {
+    0%, 94%, 100% {
+        transform: translate(0);
+    }
+    95% {
+        transform: translate(2px, -1px);
+    }
+    96% {
+        transform: translate(-2px, 1px);
+    }
+    97% {
+        transform: translate(1px, 0);
+    }
+}
+
+.subtitle {
+    text-align: center;
+    color: rgba(57, 255, 136, 0.6);
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 40px;
+}
+
+.section-title {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: rgba(57, 255, 136, 0.7);
+    margin-bottom: 15px;
+}
+
+.countdown-box {
+    border: 1px solid rgba(57, 255, 136, 0.25);
+    padding: 25px 15px;
+    margin-bottom: 35px;
+    text-align: center;
+    background: rgba(57, 255, 136, 0.025);
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.time-unit {
+    min-width: 75px;
+}
+
+.time-number {
+    display: block;
+    font-size: clamp(27px, 6vw, 40px);
+    font-weight: bold;
+    text-shadow: 0 0 12px rgba(57, 255, 136, 0.5);
+}
+
+.time-label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: rgba(57, 255, 136, 0.55);
+    margin-top: 8px;
+}
+
+.timezone {
+    margin-top: 20px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: rgba(57, 255, 136, 0.45);
+}
+
+.progress-area {
+    margin-bottom: 35px;
+}
+
+.progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: rgba(57, 255, 136, 0.6);
+    margin-bottom: 8px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 5px;
+    border: 1px solid rgba(57, 255, 136, 0.3);
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #39ff88;
+    box-shadow: 0 0 10px #39ff88;
+    animation: loading 4s ease-in-out forwards;
+}
+
+@keyframes loading {
+    to {
+        width: 100%;
+    }
+}
+
+.terminal {
+    border: 1px solid rgba(57, 255, 136, 0.25);
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.3);
+    min-height: 190px;
+}
+
+.terminal-header {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: rgba(57, 255, 136, 0.45);
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(57, 255, 136, 0.15);
+    margin-bottom: 15px;
+}
+
+.terminal-lines {
+    font-size: 13px;
+    line-height: 2;
+    min-height: 115px;
+}
+
+.terminal-line {
+    min-height: 25px;
+}
+
+.cursor {
+    display: inline-block;
+    width: 8px;
+    height: 14px;
+    background: #39ff88;
+    margin-left: 4px;
+    vertical-align: middle;
+    animation: blink 1s steps(2, start) infinite;
+}
+
+@keyframes blink {
+    to {
+        visibility: hidden;
+    }
+}
+
+.access-area {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+    min-height: 45px;
+}
+
+.request-button {
+    background: transparent;
+    border: 1px solid #39ff88;
+    color: #39ff88;
+    font-family: inherit;
+    font-size: 12px;
+    letter-spacing: 2px;
+    padding: 13px 20px;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: background 0.3s, color 0.3s, opacity 0.5s;
+}
+
+.request-button.ready {
+    opacity: 1;
+    visibility: visible;
+    animation: subtleBlink 3s ease-in-out infinite;
+}
+
+.request-button:hover {
+    background: #39ff88;
+    color: #030806;
+}
+
+@keyframes subtleBlink {
+    0%, 100% {
+        box-shadow: 0 0 8px rgba(57, 255, 136, 0.08);
+    }
+    50% {
+        box-shadow: 0 0 13px rgba(57, 255, 136, 0.22);
+    }
+}
+
+.response-panel {
+    display: none;
+    margin-top: 30px;
+    padding: 25px 20px;
+    text-align: center;
+    animation: appear 0.6s ease;
+}
+
+@keyframes appear {
+    from {
         opacity: 0;
-      }
+        transform: translateY(8px);
     }
-
-    .top {
-      font-size: 12px;
-      letter-spacing: 3px;
-      color: #6abf8b;
-      margin-bottom: 35px;
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
+}
 
-    h1 {
-      font-size: clamp(25px, 6vw, 42px);
-      letter-spacing: 5px;
-      margin: 0 0 12px;
-      text-shadow: 0 0 15px #39ff88;
-      position: relative;
-    }
+.denied-panel {
+    border: 1px solid #ff4545;
+    color: #ff4545;
+    background: rgba(255, 0, 0, 0.035);
+}
 
-    /* EFFET GLITCH */
+.granted-panel {
+    border: 1px solid #39ff88;
+    color: #39ff88;
+    background: rgba(57, 255, 136, 0.035);
+}
 
-    h1.glitch {
-      animation: glitch 0.8s steps(2, end) 2;
-    }
+.panel-title {
+    font-size: 21px;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+    text-shadow: 0 0 12px currentColor;
+}
 
-    @keyframes glitch {
-      0%, 100% {
-        transform: translateX(0);
-        text-shadow: 0 0 15px #39ff88;
-      }
-      20% {
-        transform: translateX(-2px);
-        text-shadow: 2px 0 #ffffff, -2px 0 #00ff88;
-      }
-      40% {
-        transform: translateX(2px);
-        text-shadow: -2px 0 #ffffff, 2px 0 #00ff88;
-      }
-      60% {
-        transform: translateX(-1px);
-      }
-      80% {
-        transform: translateX(1px);
-      }
-    }
+.panel-text {
+    font-size: 12px;
+    line-height: 2;
+    letter-spacing: 1px;
+}
 
-    .identity {
-      font-size: 14px;
-      letter-spacing: 3px;
-      margin: 25px 0;
-    }
+.panel-date {
+    margin-top: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
 
-    .status {
-      color: #ff3b3b;
-      font-size: 12px;
-      letter-spacing: 2px;
-      margin: 30px 0;
-      animation: blink 1.2s infinite;
-      transition: color 0.6s ease;
-    }
+.message-button {
+    margin-top: 25px;
+    background: transparent;
+    border: 1px solid #39ff88;
+    color: #39ff88;
+    font-family: inherit;
+    font-size: 11px;
+    letter-spacing: 2px;
+    padding: 13px 18px;
+    cursor: pointer;
+    transition: 0.3s;
+}
 
-    .status.connected {
-      color: #39ff88;
-      animation: none;
-      text-shadow: 0 0 12px #39ff88;
+.message-button:hover {
+    background: #39ff88;
+    color: #030806;
+}
+
+.personal-message {
+    display: none;
+    margin-top: 25px;
+    padding: 25px 20px;
+    border: 1px dashed rgba(57, 255, 136, 0.5);
+    color: #39ff88;
+    font-size: 13px;
+    line-height: 2;
+    text-align: left;
+    white-space: pre-line;
+    animation: appear 0.6s ease;
+}
+
+.footer {
+    margin-top: 35px;
+    text-align: center;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: rgba(57, 255, 136, 0.3);
+}
+
+@media (max-width: 500px) {
+    .container {
+        padding: 25px 17px;
     }
 
     .countdown {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin: 35px 0;
+        gap: 15px 8px;
     }
 
-    .unit {
-      border: 1px solid #176b3d;
-      min-width: 105px;
-      padding: 18px 12px;
-      background: rgba(0, 255, 100, 0.035);
-    }
-
-    .number {
-      font-size: clamp(30px, 7vw, 42px);
-      text-shadow: 0 0 12px #39ff88;
-    }
-
-    .label {
-      font-size: 10px;
-      letter-spacing: 2px;
-      margin-top: 10px;
-      color: #80c99d;
-    }
-
-    /* BARRE DE CHARGEMENT */
-
-    .loading-area {
-      margin: 25px auto 30px;
-      max-width: 420px;
-      text-align: left;
-    }
-
-    .loading-text {
-      display: flex;
-      justify-content: space-between;
-      font-size: 10px;
-      letter-spacing: 1px;
-      color: #75bd8e;
-      margin-bottom: 9px;
-    }
-
-    .loading-track {
-      height: 5px;
-      border: 1px solid #176b3d;
-      background: rgba(0, 255, 100, 0.05);
-      overflow: hidden;
-    }
-
-    .loading-bar {
-      width: 0%;
-      height: 100%;
-      background: #39ff88;
-      box-shadow: 0 0 12px #39ff88;
-      transition: width 0.08s linear;
+    .time-unit {
+        min-width: 65px;
     }
 
     .terminal {
-      text-align: left;
-      color: #75bd8e;
-      font-size: 12px;
-      line-height: 2;
-      border-top: 1px solid #176b3d;
-      padding-top: 20px;
-      margin-top: 30px;
+        padding: 15px;
     }
 
-    .terminal-line {
-      min-height: 24px;
-      white-space: pre-wrap;
+    .terminal-lines {
+        font-size: 11px;
     }
 
-    .cursor {
-      display: inline-block;
-      width: 8px;
-      height: 14px;
-      background: #39ff88;
-      vertical-align: middle;
-      animation: blink 1s infinite;
-      box-shadow: 0 0 8px #39ff88;
+    .access-area {
+        justify-content: center;
     }
 
-    .footer {
-      margin-top: 30px;
-      font-size: 10px;
-      color: #397c52;
-      letter-spacing: 2px;
+    .request-button {
+        width: 100%;
     }
-
-    @keyframes blink {
-      50% {
-        opacity: 0;
-      }
-    }
-  </style>
+}
+</style>
 </head>
 
 <body>
-  <main class="container">
 
-    <div class="scanner" id="scanner"></div>
+<div class="scanline"></div>
 
-    <div class="top">SECURE CONNECTION // ENCRYPTED</div>
+<main class="container">
 
-    <h1 id="title">PROJECT 2027</h1>
-
-    <div class="identity">
-      OPERATIVE-2027
+    <div class="top-label">
+        SECURE CONNECTION // ENCRYPTED CHANNEL
     </div>
 
-    <div class="status" id="status">
-      ● CLASSIFIED MISSION — ACCESS RESTRICTED
+    <h1>PROJECT 2027</h1>
+
+    <div class="subtitle">
+        A NEW MISSION IS APPROACHING
     </div>
 
-    <div class="countdown">
-      <div class="unit">
-        <div class="number" id="days">---</div>
-        <div class="label">DAYS</div>
-      </div>
-
-      <div class="unit">
-        <div class="number" id="hours">--</div>
-        <div class="label">HOURS</div>
-      </div>
-
-      <div class="unit">
-        <div class="number" id="minutes">--</div>
-        <div class="label">MINUTES</div>
-      </div>
-
-      <div class="unit">
-        <div class="number" id="seconds">--</div>
-        <div class="label">SECONDS</div>
-      </div>
+    <div class="section-title">
+        // TEMPORAL COUNTDOWN
     </div>
 
-    <!-- BARRE DE CHARGEMENT -->
+    <section class="countdown-box">
 
-    <div class="loading-area">
-      <div class="loading-text">
-        <span>ESTABLISHING SECURE CONNECTION...</span>
-        <span id="percentage">0%</span>
-      </div>
+        <div class="countdown">
+            <div class="time-unit">
+                <span class="time-number" id="days">000</span>
+                <span class="time-label">DAYS</span>
+            </div>
 
-      <div class="loading-track">
-        <div class="loading-bar" id="loadingBar"></div>
-      </div>
+            <div class="time-unit">
+                <span class="time-number" id="hours">00</span>
+                <span class="time-label">HOURS</span>
+            </div>
+
+            <div class="time-unit">
+                <span class="time-number" id="minutes">00</span>
+                <span class="time-label">MINUTES</span>
+            </div>
+
+            <div class="time-unit">
+                <span class="time-number" id="seconds">00</span>
+                <span class="time-label">SECONDS</span>
+            </div>
+        </div>
+
+        <div class="timezone">
+            TARGET TIMEZONE: GENEVA // SWITZERLAND
+        </div>
+
+    </section>
+
+    <section class="progress-area">
+        <div class="progress-label">
+            <span>SYSTEM INITIALIZATION</span>
+            <span>100%</span>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill"></div>
+        </div>
+    </section>
+
+    <section class="terminal">
+
+        <div class="terminal-header">
+            &gt; SECURE TERMINAL // SYSTEM LOG
+        </div>
+
+        <div class="terminal-lines" id="terminalLines"></div>
+
+    </section>
+
+    <div class="access-area">
+        <button
+            class="request-button"
+            id="requestButton"
+            onclick="requestAccess()"
+        >
+            REQUEST ACCESS
+        </button>
     </div>
 
-    <!-- TERMINAL -->
+    <section class="response-panel denied-panel" id="deniedPanel">
 
-    <div class="terminal" id="terminal">
-      <div class="terminal-line"></div>
-      <div class="terminal-line"></div>
-      <div class="terminal-line"></div>
-      <div class="terminal-line"></div>
-      <div class="terminal-line"></div>
-    </div>
+        <div class="panel-title">
+            ACCESS DENIED
+        </div>
+
+        <div class="panel-text">
+            SECURITY ALERT // REQUEST REJECTED<br>
+            CLASSIFIED INFORMATION IS STILL ENCRYPTED<br>
+            AUTHORIZATION NOT YET AVAILABLE
+        </div>
+
+        <div class="panel-date">
+            25.12.2026 — 00:00
+        </div>
+
+        <div class="panel-text" style="margin-top:15px;">
+            ACCESS AVAILABLE AT MIDNIGHT<br>
+            // LISBON TIME
+        </div>
+
+    </section>
+
+    <section class="response-panel granted-panel" id="grantedPanel">
+
+        <div class="panel-title">
+            ACCESS GRANTED
+        </div>
+
+        <div class="panel-text">
+            SYSTEM AUTHORIZATION: CONFIRMED<br>
+            CHRISTMAS PROTOCOL: ACTIVATED<br>
+            CLASSIFIED INFORMATION: UNLOCKED
+        </div>
+
+        <div class="panel-date">
+            THE MISSION CAN BEGIN.
+        </div>
+
+        <div class="panel-text" style="margin-top:12px;">
+            WELCOME, OPERATIVE.
+        </div>
+
+        <button
+            class="message-button"
+            onclick="openMessage()"
+        >
+            OPEN CLASSIFIED MESSAGE
+        </button>
+
+    </section>
+
+    <section class="personal-message" id="personalMessage">
+YOUR PERSONAL MESSAGE WILL BE ADDED HERE.
+
+This is where your Christmas surprise will appear.
+
+We will replace this text with your own personal message later.
+    </section>
 
     <div class="footer">
-      UNAUTHORIZED ACCESS IS PROHIBITED
+        END OF TRANSMISSION // PROJECT 2027
     </div>
 
-  </main>
+</main>
 
-  <script>
+<script>
 
-    // COMPTE À REBOURS
-    // 3 juillet 2027 à minuit, heure de Genève.
+// ==================================================
+// DATE DU COMPTE À REBOURS — NE PAS MODIFIER
+// 3 JUILLET 2027 À MINUIT, HEURE DE GENÈVE
+// ==================================================
 
-    const target = Date.UTC(2027, 6, 2, 22, 0, 0);
+const target = Date.UTC(2027, 6, 2, 22, 0, 0);
 
-    function updateCountdown() {
-      const now = Date.now();
-      const distance = target - now;
 
-      if (distance <= 0) {
+// ==================================================
+// DATE DE DÉBLOCAGE DE L'ACCÈS
+// 25 DÉCEMBRE 2026 À MINUIT, HEURE DE LISBONNE
+// ==================================================
+
+const authorizationDate =
+    new Date("2026-12-25T00:00:00+00:00").getTime();
+
+
+// ==================================================
+// COMPTE À REBOURS
+// ==================================================
+
+function updateCountdown() {
+
+    const now = Date.now();
+    const difference = target - now;
+
+    if (difference <= 0) {
         document.getElementById("days").textContent = "000";
         document.getElementById("hours").textContent = "00";
         document.getElementById("minutes").textContent = "00";
         document.getElementById("seconds").textContent = "00";
         return;
-      }
+    }
 
-      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
-      const minutes = Math.floor((distance / (1000 * 60)) % 60);
-      const seconds = Math.floor((distance / 1000) % 60);
+    const days = Math.floor(
+        difference / (1000 * 60 * 60 * 24)
+    );
 
-      document.getElementById("days").textContent =
+    const hours = Math.floor(
+        (difference / (1000 * 60 * 60)) % 24
+    );
+
+    const minutes = Math.floor(
+        (difference / (1000 * 60)) % 60
+    );
+
+    const seconds = Math.floor(
+        (difference / 1000) % 60
+    );
+
+    document.getElementById("days").textContent =
         String(days).padStart(3, "0");
 
-      document.getElementById("hours").textContent =
+    document.getElementById("hours").textContent =
         String(hours).padStart(2, "0");
 
-      document.getElementById("minutes").textContent =
+    document.getElementById("minutes").textContent =
         String(minutes).padStart(2, "0");
 
-      document.getElementById("seconds").textContent =
+    document.getElementById("seconds").textContent =
         String(seconds).padStart(2, "0");
-    }
+}
 
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
-
-
-    // ANIMATION DU DÉMARRAGE
-
-    const title = document.getElementById("title");
-    const scanner = document.getElementById("scanner");
-    const loadingBar = document.getElementById("loadingBar");
-    const percentage = document.getElementById("percentage");
-    const status = document.getElementById("status");
-
-    // Petit effet glitch sur le titre
-
-    setTimeout(() => {
-      title.classList.add("glitch");
-    }, 300);
+updateCountdown();
+setInterval(updateCountdown, 1000);
 
 
-    // Activation du scanner
+// ==================================================
+// ANIMATION DES CINQ PHRASES DU TERMINAL
+// ==================================================
 
-    setTimeout(() => {
-      scanner.classList.add("active");
-    }, 500);
+const messages = [
+    "> Initializing secure protocol...",
+    "> Scanning operative identity...",
+    "> Encryption status: ACTIVE",
+    "> Mission details: CLASSIFIED",
+    "> Awaiting authorization"
+];
 
+const terminalLines = document.getElementById("terminalLines");
+const requestButton = document.getElementById("requestButton");
 
-    // Barre de chargement de 0 à 100 %
+let currentMessage = 0;
 
-    let progress = 0;
+function typeMessage() {
 
-    setTimeout(() => {
-
-      const loading = setInterval(() => {
-
-        progress++;
-
-        loadingBar.style.width = progress + "%";
-        percentage.textContent = progress + "%";
-
-        if (progress >= 100) {
-          clearInterval(loading);
-
-          setTimeout(() => {
-            startTerminal();
-          }, 400);
-        }
-
-      }, 25);
-
-    }, 1000);
-
-
-    // ANIMATION DES CINQ PHRASES
-
-    const messages = [
-      "> Initializing secure protocol...",
-      "> Scanning operative identity...",
-      "> Encryption status: ACTIVE",
-      "> Mission details: CLASSIFIED",
-      "> Awaiting authorization"
-    ];
-
-    const lines = document.querySelectorAll(".terminal-line");
-
-    let currentMessage = 0;
-
-    function startTerminal() {
-      typeMessage();
-    }
-
-    function typeMessage() {
-
-      if (currentMessage >= messages.length) {
-
-        // Curseur final clignotant
+    if (currentMessage >= messages.length) {
 
         const cursor = document.createElement("span");
         cursor.className = "cursor";
 
-        lines[lines.length - 1].appendChild(cursor);
+        terminalLines.lastElementChild.appendChild(cursor);
 
-        // Changement du statut en vert
-
-        status.textContent = "● CONNECTION ESTABLISHED";
-        status.classList.add("connected");
+        // Le bouton apparaît après la cinquième phrase
+        setTimeout(() => {
+            requestButton.classList.add("ready");
+        }, 500);
 
         return;
-      }
-
-      const message = messages[currentMessage];
-      const line = lines[currentMessage];
-
-      let character = 0;
-
-      const typing = setInterval(() => {
-
-        line.textContent += message.charAt(character);
-        character++;
-
-        if (character >= message.length) {
-
-          clearInterval(typing);
-
-          currentMessage++;
-
-          setTimeout(typeMessage, 600);
-        }
-
-      }, 35);
     }
 
-  </script>
+    const line = document.createElement("div");
+    line.className = "terminal-line";
+    terminalLines.appendChild(line);
+
+    const message = messages[currentMessage];
+    let character = 0;
+
+    function typeCharacter() {
+
+        if (character < message.length) {
+
+            line.textContent += message.charAt(character);
+            character++;
+
+            setTimeout(typeCharacter, 35);
+
+        } else {
+
+            currentMessage++;
+            setTimeout(typeMessage, 350);
+
+        }
+    }
+
+    typeCharacter();
+}
+
+
+// ==================================================
+// DEMARRAGE DE L'ANIMATION DU TERMINAL
+// ==================================================
+
+setTimeout(typeMessage, 800);
+
+
+// ==================================================
+// DEMANDE D'ACCÈS
+// ==================================================
+
+function requestAccess() {
+
+    const deniedPanel = document.getElementById("deniedPanel");
+    const grantedPanel = document.getElementById("grantedPanel");
+    const personalMessage = document.getElementById("personalMessage");
+
+    // On masque les anciens panneaux
+    deniedPanel.style.display = "none";
+    grantedPanel.style.display = "none";
+    personalMessage.style.display = "none";
+
+    // Vérification de la date de déblocage
+    if (Date.now() >= authorizationDate) {
+
+        grantedPanel.style.display = "block";
+
+    } else {
+
+        deniedPanel.style.display = "block";
+
+    }
+}
+
+
+// ==================================================
+// OUVERTURE DU MESSAGE PERSONNEL
+// ==================================================
+
+function openMessage() {
+
+    const personalMessage =
+        document.getElementById("personalMessage");
+
+    personalMessage.style.display = "block";
+
+    personalMessage.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest"
+    });
+
+}
+
+</script>
+
 </body>
 </html>
