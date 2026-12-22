@@ -4,24 +4,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#030806">
 <title>PROJECT 2027</title>
 
 <style>
 :root {
   --green: #39ff88;
+  --green-soft: #a0ffc5;
   --dark: #030806;
-  --muted: #167a48;
-  --red: #ff4545;
+  --red: #ff3030;
+  --blue: #20d9ff;
+  --purple: #c76bff;
+  --yellow: #ffe66d;
 }
 
 * {
   box-sizing: border-box;
-}
-
-html {
-  min-height: 100%;
-  background: var(--dark);
 }
 
 body {
@@ -38,73 +35,58 @@ body::before {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 10;
+  z-index: 20;
+  opacity: .13;
   background: repeating-linear-gradient(
     to bottom,
     transparent 0px,
     transparent 2px,
-    rgba(57,255,136,.035) 3px,
+    rgba(57,255,136,.15) 3px,
     transparent 4px
   );
 }
 
-.scanline {
+body::after {
+  content: "";
   position: fixed;
-  left: 0;
-  top: -10%;
-  width: 100%;
-  height: 2px;
-  background: rgba(57,255,136,.2);
-  box-shadow: 0 0 12px var(--green);
-  animation: scan 7s linear infinite;
+  inset: 0;
   pointer-events: none;
-  z-index: 11;
-}
-
-@keyframes scan {
-  to { top: 110%; }
+  z-index: 19;
+  background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,.65) 100%);
 }
 
 .screen {
   display: none;
   min-height: 100vh;
-  min-height: 100svh;
   width: 100%;
-  padding: 28px 16px;
+  padding: 35px 18px;
   align-items: center;
   justify-content: center;
-  animation: appear .6s ease;
+  position: relative;
 }
 
 .screen.active {
   display: flex;
 }
 
-@keyframes appear {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
 .container {
+  width: min(760px, 100%);
+  padding: 38px 34px;
+  border: 1px solid rgba(57,255,136,.65);
+  box-shadow: 0 0 22px rgba(57,255,136,.12), inset 0 0 25px rgba(57,255,136,.035);
   position: relative;
-  width: 100%;
-  max-width: 760px;
-  padding: 32px 28px;
-  border: 1px solid rgba(57,255,136,.55);
-  background: rgba(0,15,8,.88);
-  box-shadow: 0 0 30px rgba(57,255,136,.06);
-  text-align: center;
+  z-index: 2;
+  background: rgba(3,8,6,.88);
 }
 
 .container::before,
 .container::after {
   content: "";
   position: absolute;
-  width: 18px;
-  height: 18px;
+  width: 24px;
+  height: 24px;
   border-color: var(--green);
   border-style: solid;
-  pointer-events: none;
 }
 
 .container::before {
@@ -119,313 +101,479 @@ body::before {
   border-width: 0 2px 2px 0;
 }
 
-.topline {
-  font-size: 10px;
-  letter-spacing: 2px;
-  color: var(--muted);
-  margin-bottom: 28px;
+h1, h2, p {
+  margin-top: 0;
 }
 
 h1 {
-  font-size: clamp(30px, 8vw, 54px);
+  font-size: clamp(28px, 6vw, 48px);
+  text-align: center;
   letter-spacing: 4px;
-  margin: 12px 0;
   text-shadow: 0 0 12px var(--green);
-  animation: glitch 4s infinite;
+  animation: flicker 4s infinite;
 }
 
-@keyframes glitch {
-  0%, 92%, 100% { transform: translate(0); }
-  93% { transform: translate(2px,-1px); }
-  95% { transform: translate(-2px,1px); }
-  97% { transform: translate(1px,0); }
-}
-
-.subtitle {
-  color: #79c99a;
-  font-size: 12px;
+h2 {
+  font-size: clamp(18px, 4vw, 25px);
+  text-align: center;
   letter-spacing: 2px;
-  margin-bottom: 30px;
+}
+
+p {
+  line-height: 1.7;
 }
 
 .small {
-  font-size: 11px;
-  color: var(--muted);
+  font-size: 12px;
+  opacity: .7;
   letter-spacing: 1px;
-  line-height: 1.7;
+}
+
+.center {
+  text-align: center;
+}
+
+.green {
+  color: var(--green-soft);
+}
+
+.terminal-line {
+  color: var(--green-soft);
+  font-size: 13px;
+  line-height: 1.8;
+  min-height: 22px;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  margin: 12px 0 18px;
+  background: #020503;
+  color: var(--green);
+  border: 1px solid rgba(57,255,136,.65);
+  outline: none;
+  font-family: inherit;
+  font-size: 16px;
+  border-radius: 0;
+}
+
+input:focus {
+  box-shadow: 0 0 14px rgba(57,255,136,.3);
 }
 
 button {
   display: block;
   width: 100%;
-  max-width: 340px;
-  margin: 22px auto 0;
   padding: 15px 18px;
-  color: var(--green);
-  background: #020a05;
+  margin-top: 15px;
+  background: transparent;
   border: 1px solid var(--green);
+  color: var(--green);
   font-family: inherit;
-  font-size: 13px;
+  font-weight: bold;
+  font-size: 14px;
   letter-spacing: 2px;
   cursor: pointer;
-  transition: .2s;
+  transition: .25s;
 }
 
 button:hover {
   background: var(--green);
-  color: var(--dark);
-  box-shadow: 0 0 18px rgba(57,255,136,.4);
+  color: #020503;
+  box-shadow: 0 0 22px rgba(57,255,136,.55);
 }
 
-input {
-  width: 100%;
-  max-width: 400px;
-  padding: 15px;
-  margin-top: 18px;
-  background: #010603;
-  color: var(--green);
-  border: 1px solid var(--muted);
-  font-family: inherit;
-  font-size: 16px;
-  text-align: center;
-  outline: none;
-  border-radius: 0;
+button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
 }
 
-input:focus {
-  border-color: var(--green);
-  box-shadow: 0 0 12px rgba(57,255,136,.15);
+.divider {
+  height: 1px;
+  background: rgba(57,255,136,.3);
+  margin: 25px 0;
 }
 
-input::placeholder {
-  color: #286b46;
-}
-
-.terminal {
-  text-align: left;
-  font-size: 11px;
-  line-height: 1.8;
-  color: #62b984;
-  margin: 28px 0;
-  min-height: 75px;
-}
-
-.cursor {
-  display: inline-block;
-  width: 8px;
-  height: 14px;
-  background: var(--green);
-  animation: blink .8s infinite;
-  vertical-align: middle;
+.blink {
+  animation: blink 1s steps(2, start) infinite;
 }
 
 @keyframes blink {
-  50% { opacity: 0; }
-}
-
-.countdown-box {
-  border: 1px solid rgba(57,255,136,.5);
-  padding: 22px 10px;
-  margin: 25px 0 18px;
-  background: rgba(57,255,136,.025);
-}
-
-.countdown-label {
-  font-size: 11px;
-  letter-spacing: 3px;
-  margin-bottom: 18px;
-  color: #8be8ad;
-}
-
-.countdown {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 5px;
-}
-
-.time-number {
-  font-size: clamp(23px, 6vw, 42px);
-  font-weight: bold;
-  text-shadow: 0 0 10px var(--green);
-  font-variant-numeric: tabular-nums;
-}
-
-.time-unit {
-  font-size: 9px;
-  letter-spacing: 1px;
-  color: #65a77e;
-  margin-top: 7px;
-}
-
-.progress-track {
-  height: 4px;
-  background: #102719;
-  margin: 20px 0 8px;
-  overflow: hidden;
-}
-
-.progress-fill {
-  height: 100%;
-  width: 0%;
-  background: var(--green);
-  box-shadow: 0 0 10px var(--green);
-  animation: progress 4s ease forwards;
-}
-
-@keyframes progress {
-  to { width: 100%; }
-}
-
-/* Éléments perturbateurs discrets */
-
-.glitch-note {
-  position: absolute;
-  color: rgba(57,255,136,.55);
-  font-size: 9px;
-  letter-spacing: 1px;
-  pointer-events: none;
-  animation: flicker 3s infinite;
-}
-
-.note-left {
-  left: 12px;
-  top: 24%;
-  transform: rotate(-90deg);
-  transform-origin: left;
-}
-
-.note-right {
-  right: 10px;
-  bottom: 23%;
-  transform: rotate(90deg);
-  transform-origin: right;
-}
-
-.signal {
-  position: absolute;
-  right: 18px;
-  top: 18px;
-  font-size: 9px;
-  color: #ff5252;
-  animation: flicker 1.8s infinite;
+  to { visibility: hidden; }
 }
 
 @keyframes flicker {
-  0%, 90%, 100% { opacity: .8; }
-  92% { opacity: .15; }
-  95% { opacity: .9; }
+  0%, 94%, 96%, 100% { opacity: 1; }
+  95% { opacity: .55; }
 }
 
-.warning {
-  color: var(--red);
-  font-size: 11px;
-  min-height: 22px;
-  margin-top: 18px;
-  line-height: 1.6;
+@keyframes pulse {
+  0%, 100% { opacity: .65; }
+  50% { opacity: 1; }
 }
 
-.question-number {
-  color: var(--muted);
-  font-size: 11px;
-  letter-spacing: 2px;
-  margin-bottom: 28px;
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
 }
 
-.question {
-  font-size: clamp(17px, 4vw, 23px);
-  line-height: 1.5;
-  margin: 15px 0 25px;
+/* PAGE COMPTE À REBOURS */
+
+.countdown-screen {
+  overflow: hidden;
 }
 
-.validation {
-  text-align: left;
-  line-height: 2;
+.countdown-container {
+  width: min(790px, 100%);
+  text-align: center;
+  padding: 30px 28px;
+}
+
+.project-label {
   font-size: 12px;
-  color: #8be8ad;
-  margin: 28px auto;
-  max-width: 430px;
+  letter-spacing: 4px;
+  color: var(--green-soft);
+  opacity: .8;
 }
 
-.granted {
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: clamp(8px, 3vw, 22px);
+  margin: 30px 0 20px;
+}
+
+.time-unit {
+  min-width: 65px;
+  padding: 15px 8px;
+  border: 1px solid rgba(57,255,136,.55);
+  background: rgba(57,255,136,.035);
+  box-shadow: 0 0 15px rgba(57,255,136,.08);
+}
+
+.time-number {
+  display: block;
+  font-size: clamp(27px, 6vw, 45px);
+  font-weight: bold;
+  text-shadow: 0 0 12px var(--green);
+}
+
+.time-label {
+  display: block;
+  margin-top: 8px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  opacity: .7;
+}
+
+.countdown-caption {
+  font-size: 12px;
+  letter-spacing: 2px;
+  opacity: .7;
+}
+
+.disturbance {
+  position: absolute;
+  z-index: 1;
+  width: 190px;
+  padding: 12px;
+  border: 1px solid rgba(57,255,136,.55);
+  background: rgba(0,10,5,.94);
   color: var(--green);
-  font-size: clamp(27px, 7vw, 42px);
-  letter-spacing: 3px;
-  text-shadow: 0 0 18px var(--green);
-  animation: flicker 2s infinite;
+  font-size: 11px;
+  line-height: 1.5;
+  box-shadow: 0 0 15px rgba(57,255,136,.12);
+  animation: float 4s ease-in-out infinite;
 }
 
-/* Écran du message */
-
-.message-screen {
-  align-items: flex-start;
-  padding-top: 30px;
-  padding-bottom: 30px;
+.disturbance strong {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--green-soft);
+  font-size: 10px;
+  letter-spacing: 1px;
 }
+
+.disturbance.one {
+  top: 8%;
+  left: 4%;
+  transform: rotate(-4deg);
+}
+
+.disturbance.two {
+  top: 13%;
+  right: 4%;
+  transform: rotate(3deg);
+  animation-delay: 1s;
+}
+
+.disturbance.three {
+  bottom: 12%;
+  left: 5%;
+  transform: rotate(2deg);
+  animation-delay: 1.5s;
+}
+
+.disturbance.four {
+  bottom: 9%;
+  right: 4%;
+  transform: rotate(-3deg);
+  animation-delay: .5s;
+}
+
+.disturbance .red-text {
+  color: #ff5555;
+}
+
+.disturbance .blue-text {
+  color: var(--blue);
+}
+
+.disturbance .yellow-text {
+  color: var(--yellow);
+}
+
+.access-status {
+  font-size: 12px;
+  margin-top: 20px;
+  opacity: .75;
+  line-height: 1.7;
+}
+
+/* ÉCRAN D'ERREUR */
+
+.error-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(15,0,0,.97);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  text-align: center;
+  color: #ff3535;
+}
+
+.error-overlay.show {
+  display: flex;
+  animation: errorFlash .25s steps(2, start) infinite;
+}
+
+.error-content {
+  width: min(650px, 100%);
+  border: 3px solid #ff3030;
+  padding: 35px 20px;
+  box-shadow: 0 0 35px rgba(255,0,0,.4);
+}
+
+.error-content h1 {
+  color: #ff3030;
+  text-shadow: 0 0 18px red;
+  font-size: clamp(35px, 9vw, 65px);
+}
+
+.error-content p {
+  color: #ffaaaa;
+  line-height: 1.8;
+}
+
+@keyframes errorFlash {
+  0%, 100% { background: rgba(15,0,0,.97); }
+  50% { background: rgba(35,0,0,.97); }
+}
+
+/* MESSAGE PERSONNEL */
 
 .message-container {
-  max-width: 760px;
-  text-align: left;
+  width: min(800px, 100%);
+  align-self: flex-start;
+  margin: 25px auto;
 }
 
-.message-title {
-  text-align: center;
-  margin-bottom: 30px;
-}
-
-.message-text {
-  font-size: 14px;
-  line-height: 1.9;
-  color: #a5e9bd;
+.message-paper {
+  border: 1px solid rgba(57,255,136,.45);
+  padding: clamp(18px, 4vw, 35px);
+  line-height: 1.8;
+  background: rgba(0,10,5,.65);
+  color: #d5ffe3;
+  font-size: 15px;
   white-space: normal;
   overflow-wrap: break-word;
 }
 
-.message-text p {
-  margin: 0 0 18px;
+.message-paper p {
+  margin: 0 0 19px;
+  min-height: 1em;
 }
 
-.message-text strong {
+.message-paper .emphasis {
   color: var(--green);
+  font-weight: bold;
+  text-shadow: 0 0 8px rgba(57,255,136,.3);
 }
 
-@media (max-width: 480px) {
-  .container {
-    padding: 27px 17px;
+#giftButton {
+  display: none;
+  margin-top: 30px;
+}
+
+/* RÉVÉLATION FINALE */
+
+.final-screen {
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(0,160,130,.18), transparent 55%),
+    #020407;
+}
+
+.final-screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(32,217,255,.15), transparent 25%),
+    radial-gradient(circle at 85% 75%, rgba(199,107,255,.16), transparent 25%),
+    radial-gradient(circle at 80% 15%, rgba(255,230,109,.12), transparent 20%);
+  animation: finalGlow 5s ease-in-out infinite alternate;
+}
+
+@keyframes finalGlow {
+  from { opacity: .5; transform: scale(1); }
+  to { opacity: 1; transform: scale(1.12); }
+}
+
+.final-container {
+  width: min(900px, 100%);
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  padding: 25px 10px;
+}
+
+.final-kicker {
+  color: var(--blue);
+  font-size: 13px;
+  letter-spacing: 5px;
+  margin-bottom: 35px;
+  text-shadow: 0 0 12px var(--blue);
+}
+
+.final-date {
+  font-size: clamp(35px, 8vw, 75px);
+  font-weight: bold;
+  line-height: 1.15;
+  background: linear-gradient(90deg, #39ff88, #20d9ff, #c76bff, #ffe66d, #39ff88);
+  background-size: 300% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: rainbow 5s linear infinite;
+  filter: drop-shadow(0 0 15px rgba(32,217,255,.3));
+}
+
+.final-title {
+  font-size: clamp(25px, 6vw, 55px);
+  font-weight: bold;
+  line-height: 1.25;
+  margin-top: 25px;
+  color: #fff;
+  text-shadow:
+    0 0 8px #20d9ff,
+    0 0 20px #c76bff,
+    0 0 35px #39ff88;
+  animation: titlePulse 2.5s ease-in-out infinite;
+}
+
+.final-heart {
+  font-size: 42px;
+  margin-top: 35px;
+  animation: heartbeat 1.4s ease-in-out infinite;
+}
+
+@keyframes rainbow {
+  to { background-position: 300% center; }
+}
+
+@keyframes titlePulse {
+  0%, 100% { transform: scale(1); opacity: .9; }
+  50% { transform: scale(1.025); opacity: 1; }
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.2); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.13); }
+}
+
+.final-spark {
+  position: absolute;
+  font-size: 20px;
+  animation: sparkle 3s ease-in-out infinite;
+  opacity: .8;
+}
+
+.final-spark:nth-child(1) { top: 12%; left: 12%; color: var(--blue); }
+.final-spark:nth-child(2) { top: 25%; right: 12%; color: var(--purple); animation-delay: .8s; }
+.final-spark:nth-child(3) { bottom: 18%; left: 18%; color: var(--yellow); animation-delay: 1.3s; }
+.final-spark:nth-child(4) { bottom: 15%; right: 17%; color: var(--green); animation-delay: .4s; }
+
+@keyframes sparkle {
+  0%, 100% { opacity: .2; transform: scale(.7) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.5) rotate(45deg); }
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+  .screen {
+    padding: 20px 12px;
   }
 
-  .topline {
+  .container {
+    padding: 28px 18px;
+  }
+
+  .disturbance {
+    width: 135px;
     font-size: 9px;
+    padding: 8px;
+    opacity: .8;
   }
 
-  .glitch-note {
-    font-size: 7px;
+  .disturbance.one { top: 2%; left: 1%; }
+  .disturbance.two { top: 4%; right: 1%; }
+  .disturbance.three { bottom: 2%; left: 1%; }
+  .disturbance.four { bottom: 3%; right: 1%; }
+
+  .countdown-container {
+    padding: 25px 12px;
   }
 
-  .note-left {
-    left: 4px;
+  .countdown {
+    gap: 5px;
+    margin: 22px 0;
   }
 
-  .note-right {
-    right: 3px;
+  .time-unit {
+    min-width: 0;
+    flex: 1;
+    padding: 12px 3px;
   }
 
-  .message-text {
-    font-size: 13px;
-  }
-}
-
-@media (max-width: 350px) {
-  .note-left,
-  .note-right {
-    display: none;
+  .time-label {
+    font-size: 8px;
+    letter-spacing: 1px;
   }
 
-  .container {
-    padding: 24px 13px;
+  .message-paper {
+    font-size: 14px;
   }
 
-  .time-number {
-    font-size: 21px;
+  .final-kicker {
+    font-size: 10px;
+    letter-spacing: 3px;
   }
 }
 </style>
@@ -433,775 +581,441 @@ input::placeholder {
 
 <body>
 
-<div class="scanline"></div>
-
-
-<!-- PAGE 1 : IDENTIFICATION -->
-
+<!-- ÉCRAN 1 : IDENTIFICATION -->
 <section class="screen active" id="screen1">
   <div class="container">
-
-    <div class="topline">
-      SECURE CONNECTION // ENCRYPTED CHANNEL
-    </div>
-
-    <h1>IDENTIFICATION</h1>
-
-    <div class="subtitle">
-      UNKNOWN OPERATIVE DETECTED
-    </div>
-
-    <div class="terminal">
-      &gt; INITIALIZING SYSTEM...<br>
-      &gt; CONNECTION ESTABLISHED.<br>
-      &gt; IDENTITY VERIFICATION REQUIRED.<br>
-      &gt; PLEASE IDENTIFY YOURSELF.
-    </div>
-
-    <p class="small">
-      ENTER YOUR NAME OR OPERATIVE CODE
-    </p>
-
-    <form onsubmit="identify(event)">
-      <input
-        id="nameInput"
-        type="text"
-        placeholder="IDENTITY..."
-        autocomplete="off"
-        required
-      >
-      <button type="submit">CONFIRM IDENTITY</button>
-    </form>
-
-    <p class="small" style="margin-top:28px;">
-      UNAUTHORIZED ACCESS IS MONITORED
-    </p>
-
-  </div>
-</section>
-
-
-<!-- PAGE 2 : COUNTDOWN -->
-
-<section class="screen" id="screen2">
-  <div class="container">
-
-    <div class="signal">● SIGNAL UNSTABLE</div>
-
-    <div class="glitch-note note-left">
-      SYSTEM MONITORING ACTIVE
-    </div>
-
-    <div class="glitch-note note-right">
-      ENCRYPTED TRANSMISSION
-    </div>
-
-    <div class="topline">
-      CLASSIFIED PROJECT // ACCESS LEVEL 01
-    </div>
-
+    <p class="small center">SECURE CONNECTION // ENCRYPTED CHANNEL</p>
     <h1>PROJECT 2027</h1>
+    <div class="divider"></div>
 
-    <div class="subtitle">
-      A NEW MISSION IS APPROACHING
-    </div>
+    <p class="terminal-line">> INITIALIZING SYSTEM...</p>
+    <p class="terminal-line">> UNKNOWN USER DETECTED</p>
+    <p class="terminal-line">> IDENTIFICATION REQUIRED<span class="blink">_</span></p>
 
-    <div class="terminal">
-      <span id="terminalText"></span>
-      <span class="cursor"></span>
-    </div>
+    <div class="divider"></div>
 
-    <div class="countdown-box">
+    <label for="username">ENTER YOUR CODENAME:</label>
+    <input id="username" type="text" placeholder="Your name..." autocomplete="off">
 
-      <div class="countdown-label">
-        TIME REMAINING
-      </div>
-
-      <div class="countdown">
-
-        <div>
-          <div class="time-number" id="days">000</div>
-          <div class="time-unit">DAYS</div>
-        </div>
-
-        <div>
-          <div class="time-number" id="hours">00</div>
-          <div class="time-unit">HOURS</div>
-        </div>
-
-        <div>
-          <div class="time-number" id="minutes">00</div>
-          <div class="time-unit">MINUTES</div>
-        </div>
-
-        <div>
-          <div class="time-number" id="seconds">00</div>
-          <div class="time-unit">SECONDS</div>
-        </div>
-
-      </div>
-
-      <div class="progress-track">
-        <div class="progress-fill"></div>
-      </div>
-
-      <div class="small">
-        TARGET LOCATION: GENEVA // SWITZERLAND
-      </div>
-
-    </div>
-
-    <div class="small">
-      SYSTEM STATUS:
-      <span style="color:var(--green)">OPERATIONAL</span>
-      <br><br>
-      NEXT TRANSMISSION: 25.12.2026
-    </div>
-
-    <button onclick="requestAccess()">
-      REQUEST ACCESS
-    </button>
-
-    <div id="denied" class="warning" style="display:none;">
-      ACCESS DENIED<br>
-      <span class="small">
-        ACCESS AVAILABLE AT MIDNIGHT // LISBON TIME
-      </span>
-    </div>
-
-    <div class="small" style="margin-top:25px;">
-      PLEASE STAND BY // DO NOT INTERRUPT THE SYSTEM
-    </div>
-
+    <button onclick="identify()">VALIDATE IDENTITY</button>
+    <p class="small center" style="margin-top:22px;">UNAUTHORIZED ACCESS IS PROHIBITED</p>
   </div>
 </section>
 
+<!-- ÉCRAN 2 : COMPTE À REBOURS -->
+<section class="screen countdown-screen" id="screen2">
 
-<!-- PAGE 3 : QUESTION 1 -->
+  <div class="disturbance one">
+    <strong class="red-text">⚠ SYSTEM ALERT</strong>
+    Unusual levels of ambition detected.<br>
+    Subject appears highly motivated.
+  </div>
 
+  <div class="disturbance two">
+    <strong class="blue-text">INCOMING TRANSMISSION</strong>
+    A very special mission is waiting for you...<br>
+    <span class="blink">SIGNAL DETECTED_</span>
+  </div>
+
+  <div class="disturbance three">
+    <strong class="yellow-text">DAILY REMINDER</strong>
+    Don't forget to hydrate.<br>
+    And never underestimate your potential.
+  </div>
+
+  <div class="disturbance four">
+    <strong class="red-text">WARNING: CLASSIFIED</strong>
+    This project may cause excessive excitement, sweat and happiness.
+  </div>
+
+  <div class="container countdown-container">
+    <p class="project-label">CLASSIFIED PROJECT // 2027</p>
+    <h1>THE COUNTDOWN</h1>
+    <p class="small center">A NEW CHALLENGE IS APPROACHING</p>
+
+    <div class="divider"></div>
+
+    <div class="countdown">
+      <div class="time-unit">
+        <span class="time-number" id="days">000</span>
+        <span class="time-label">DAYS</span>
+      </div>
+      <div class="time-unit">
+        <span class="time-number" id="hours">00</span>
+        <span class="time-label">HOURS</span>
+      </div>
+      <div class="time-unit">
+        <span class="time-number" id="minutes">00</span>
+        <span class="time-label">MINUTES</span>
+      </div>
+      <div class="time-unit">
+        <span class="time-number" id="seconds">00</span>
+        <span class="time-label">SECONDS</span>
+      </div>
+    </div>
+
+    <p class="countdown-caption">TARGET DATE: 03.07.2027 // GENEVA TIME</p>
+
+    <div class="divider"></div>
+
+    <p class="terminal-line">> PROJECT STATUS: <span class="green">IN PROGRESS</span></p>
+    <p class="terminal-line">> CONFIDENTIALITY LEVEL: MAXIMUM</p>
+    <p class="terminal-line">> ACCESS PROTOCOL: RESTRICTED</p>
+
+    <p class="access-status">
+      A special authorization will be required to continue.<br>
+      <span class="blink">AWAITING AUTHORIZATION...</span>
+    </p>
+
+    <button onclick="requestAccess()">REQUEST ACCESS</button>
+    <p class="small center">DO NOT SHARE THIS PROJECT // TOP SECRET</p>
+  </div>
+</section>
+
+<!-- ÉCRAN 3 : QUESTION 1 -->
 <section class="screen" id="screen3">
   <div class="container">
-
-    <div class="topline">
-      SECURITY PROTOCOL // 01
-    </div>
-
-    <div class="question-number">
-      IDENTITY CHECK 01 / 03
-    </div>
-
-    <div class="question">
-      Quelle est ta plus grande qualité (selon moi) ?
-    </div>
-
-    <form onsubmit="checkAnswer(event, 0)">
-      <input
-        id="answer0"
-        type="text"
-        placeholder="YOUR ANSWER..."
-        autocomplete="off"
-        required
-      >
-      <button type="submit">VALIDATE ANSWER</button>
-    </form>
-
-    <div class="warning" id="error0"></div>
-
-    <div class="small" style="margin-top:25px;">
-      SECURITY CHECK IN PROGRESS...
-    </div>
-
+    <p class="small center">SECURITY CHECK // 01 OF 03</p>
+    <h2>FIRST SECURITY QUESTION</h2>
+    <div class="divider"></div>
+    <p class="terminal-line">> VERIFYING PERSONAL KNOWLEDGE...</p>
+    <p>Quelle est ta plus grande qualité (selon moi) ?</p>
+    <input id="answer1" type="text" placeholder="Your answer..." autocomplete="off">
+    <button onclick="checkAnswer(1)">SUBMIT ANSWER</button>
+    <p class="small center">THREE LEVELS OF VERIFICATION REQUIRED</p>
   </div>
 </section>
 
-
-<!-- PAGE 4 : QUESTION 2 -->
-
+<!-- ÉCRAN 4 : QUESTION 2 -->
 <section class="screen" id="screen4">
   <div class="container">
-
-    <div class="topline">
-      SECURITY PROTOCOL // 02
-    </div>
-
-    <div class="question-number">
-      IDENTITY CHECK 02 / 03
-    </div>
-
-    <div class="question">
-      Qui est ta plus grande supportrice ?
-    </div>
-
-    <form onsubmit="checkAnswer(event, 1)">
-      <input
-        id="answer1"
-        type="text"
-        placeholder="YOUR ANSWER..."
-        autocomplete="off"
-        required
-      >
-      <button type="submit">VALIDATE ANSWER</button>
-    </form>
-
-    <div class="warning" id="error1"></div>
-
-    <div class="small" style="margin-top:25px;">
-      SECURITY CHECK IN PROGRESS...
-    </div>
-
+    <p class="small center">SECURITY CHECK // 02 OF 03</p>
+    <h2>SECOND SECURITY QUESTION</h2>
+    <div class="divider"></div>
+    <p class="terminal-line">> CONTINUING IDENTITY VERIFICATION...</p>
+    <p>Qui est ta plus grande supportrice ?</p>
+    <input id="answer2" type="text" placeholder="Your answer..." autocomplete="off">
+    <button onclick="checkAnswer(2)">SUBMIT ANSWER</button>
+    <p class="small center">THREE LEVELS OF VERIFICATION REQUIRED</p>
   </div>
 </section>
 
-
-<!-- PAGE 5 : QUESTION 3 -->
-
+<!-- ÉCRAN 5 : QUESTION 3 -->
 <section class="screen" id="screen5">
   <div class="container">
-
-    <div class="topline">
-      SECURITY PROTOCOL // 03
-    </div>
-
-    <div class="question-number">
-      IDENTITY CHECK 03 / 03
-    </div>
-
-    <div class="question">
-      À quelle date termine le compte à rebours ?
-    </div>
-
-    <form onsubmit="checkAnswer(event, 2)">
-      <input
-        id="answer2"
-        type="text"
-        placeholder="DD/MM/YY..."
-        autocomplete="off"
-        required
-      >
-      <button type="submit">VALIDATE ANSWER</button>
-    </form>
-
-    <div class="warning" id="error2"></div>
-
-    <div class="small" style="margin-top:25px;">
-      FINAL SECURITY CHECK...
-    </div>
-
+    <p class="small center">SECURITY CHECK // 03 OF 03</p>
+    <h2>FINAL SECURITY QUESTION</h2>
+    <div class="divider"></div>
+    <p class="terminal-line">> FINAL AUTHENTICATION REQUIRED...</p>
+    <p>À quelle date termine le compte à rebours ?</p>
+    <input id="answer3" type="text" placeholder="DD/MM/YY" autocomplete="off">
+    <button onclick="checkAnswer(3)">SUBMIT ANSWER</button>
+    <p class="small center">FINAL LEVEL // ALMOST THERE</p>
   </div>
 </section>
 
-
-<!-- PAGE 6 : ACCESS GRANTED -->
-
+<!-- ÉCRAN 6 : ACCÈS AUTORISÉ -->
 <section class="screen" id="screen6">
-  <div class="container">
-
-    <div class="topline">
-      SECURITY PROTOCOL // COMPLETE
-    </div>
-
-    <div class="granted">
-      ACCESS GRANTED
-    </div>
-
-    <div class="validation" id="validationText"></div>
-
-    <button
-      id="openMessageButton"
-      onclick="openMessage()"
-      style="display:none;"
-    >
-      OPEN CLASSIFIED MESSAGE
-    </button>
-
+  <div class="container center">
+    <p class="small">AUTHENTICATION COMPLETE</p>
+    <h1 style="color:var(--green);">ACCESS GRANTED</h1>
+    <div class="divider"></div>
+    <p class="terminal-line">> IDENTITY VERIFIED</p>
+    <p class="terminal-line">> SECURITY CHECKS: 03/03</p>
+    <p class="terminal-line">> CLASSIFIED FILE UNLOCKED</p>
+    <p class="terminal-line">> LOADING PERSONAL MESSAGE<span class="blink">_</span></p>
+    <div class="divider"></div>
+    <p class="green">WELCOME, OPERATIVE.</p>
+    <button onclick="openMessage()">OPEN CLASSIFIED FILE</button>
   </div>
 </section>
 
+<!-- ÉCRAN 7 : MESSAGE PERSONNEL -->
+<section class="screen" id="screen7">
+  <div class="message-container">
+    <p class="small center">PERSONAL FILE // CONFIDENTIAL</p>
+    <h2>ONE LAST MESSAGE...</h2>
+    <div class="divider"></div>
 
-<!-- PAGE 7 : MESSAGE PERSONNEL -->
+    <div class="message-paper" id="messageDisplay"></div>
 
-<section class="screen message-screen" id="screen7">
-  <div class="container message-container">
-
-    <div class="topline message-title">
-      CLASSIFIED MESSAGE // PERSONAL TRANSMISSION
-    </div>
-
-    <div class="message-text" id="typedMessage"></div>
-
-    <span class="cursor" id="messageCursor"></span>
-
-    <!-- MESSAGE ORIGINAL -->
-
-    <div id="messageSource" style="display:none;">
-
-      <p><strong>Mon choupi d'amour,</strong></p>
-
-      <p>Je sais que je ne suis pas toujours la personne qui t'encourage le plus à multiplier les activités, les séances de sport et tous les projets qui rythment ton quotidien. Il faut dire que toutes ces choses te prennent du temps, et que, de mon côté, je cherche toujours à en avoir davantage pour pouvoir en passer le plus possible avec toi.</p>
-
-      <p>Mais tu le sais bien, la fan numéro un que tu pourras avoir dans ta vie, ce sera toujours moi. Je serai ta plus grande supportrice et je serai là pour t'encourager et te soutenir tout au long de ta vie.</p>
-
-      <p>Parce que tes projets sont aussi les miens et parce que le sport fait pleinement partie de toi, j'ai envie que ce cadeau soit une manière de te montrer que je peux aussi t'encourager à poursuivre tes ambitions et à aller au bout de tes projets.</p>
-
-      <p>Au-delà de ce cadeau, j'aimerais aussi te dire à quel point j'admire la personne que tu es. Ta manière de prendre soin de toi, de ton corps, de faire attention à ton alimentation, de rester actif et de toujours chercher à te dépasser sont autant de qualités que j'apprécie énormément chez toi. J'aime aussi cette ambition qui t'anime, ton esprit compétiteur, toujours dans la bonne humeur, et cette joie de vivre qui te caractérise tant. Ce sont des choses qui font de toi une personne exceptionnelle et que j'espère te voir conserver tout au long de ta vie. Je te souhaite de continuer à avoir mille projets, de nourrir tes envies, de relever de nouveaux défis et de toujours garder cette belle énergie qui te rend si particulier. Et j'espère avoir la chance de partager encore de très nombreuses années à tes côtés, en te voyant t'épanouir dans tout ce que tu entreprendras.</p>
-
-      <p>Je voudrais aussi profiter de cette occasion pour te remercier pour tout ce que tu m'apportes au quotidien. Pour ta douceur, ton amour, toutes tes attentions et tous ces petits moments que tu m'accordes. Je mesure la chance que j'ai de t'avoir à mes côtés et j'espère pouvoir continuer à t'apporter autant de bonheur que tu m'en apportes. Je t'aime profondément et je suis tellement heureuse de pouvoir construire tous ces beaux projets de vie avec toi.</p>
-
-      <p>J'espère sincèrement que ce cadeau te plaira et qu'il te permettra de te donner les moyens de réaliser tes ambitions. Je serai bien évidemment là pour t'accompagner tout au long de cette aventure, t'encourager dans les moments plus difficiles et partager avec toi une partie de cette belle préparation. Je me réjouis déjà à l'idée de partager certains entraînements avec toi !</p>
-
-      <p>Je te souhaite beaucoup de courage, de motivation et surtout beaucoup de plaisir dans ce nouveau projet.</p>
-
-      <p><strong>Je te donne rendez-vous le 3 juillet 2027 pour LE TRIATHLON DE GENÈVE !</strong></p>
-
-      <p><strong>Je t'aime fort ❤️</strong></p>
-
-    </div>
-
+    <button id="giftButton" onclick="openGift()">OPEN THE GIFT</button>
+    <p class="small center" id="messageFooter" style="display:none;">
+      END OF TRANSMISSION // PROJECT 2027
+    </p>
   </div>
 </section>
 
+<!-- ÉCRAN 8 : RÉVÉLATION FINALE -->
+<section class="screen final-screen" id="screen8">
+  <div class="final-spark">✦</div>
+  <div class="final-spark">✧</div>
+  <div class="final-spark">✦</div>
+  <div class="final-spark">✧</div>
+
+  <div class="final-container">
+    <p class="final-kicker">MISSION UNLOCKED // YOUR NEXT ADVENTURE</p>
+
+    <div class="final-date">
+      RENDEZ-VOUS<br>
+      LE 3 JUILLET 2027
+    </div>
+
+    <div class="final-title">
+      POUR LE<br>
+      TRIATHLON DE GENÈVE !
+    </div>
+
+    <div class="final-heart">❤️</div>
+    <p style="color:#d5faff; letter-spacing:2px; margin-top:25px;">
+      THE ADVENTURE STARTS NOW.
+    </p>
+  </div>
+</section>
+
+<!-- ALERTE ROUGE EN CAS D'ERREUR -->
+<div class="error-overlay" id="errorOverlay">
+  <div class="error-content">
+    <p class="small">CRITICAL SYSTEM WARNING</p>
+    <h1>ACCESS DENIED</h1>
+    <p style="font-size:19px; font-weight:bold;">
+      WHAT HAVE YOU DONE?!
+    </p>
+    <p id="errorMessage">ERROR 404: ANSWER NOT FOUND</p>
+    <p>
+      Your answer does not match our records.<br>
+      The system is now questioning your abilities.
+    </p>
+    <p class="blink">RETRY AUTHENTICATION...</p>
+  </div>
+</div>
 
 <script>
+/* CONFIGURATION DES DATES */
 
-// --------------------------------------
-// NAVIGATION ENTRE LES ÉCRANS
-// --------------------------------------
+// Le 3 juillet 2027 à minuit à Genève.
+// Genève sera à UTC+2 à cette date.
+const targetDate = Date.UTC(2027, 6, 2, 22, 0, 0);
+
+// Déverrouillage le 25 décembre 2026 à minuit à Lisbonne.
+// Lisbonne sera à UTC+0 à cette date.
+const accessDate = new Date("2026-12-11T00:00:00+00:00").getTime();
+
+let currentUser = "";
+let currentQuestion = 1;
+let errorCount = 0;
+
+/* NAVIGATION ENTRE LES ÉCRANS */
 
 function showScreen(number) {
-
   document.querySelectorAll(".screen").forEach(screen => {
     screen.classList.remove("active");
   });
 
   document.getElementById("screen" + number).classList.add("active");
-
   window.scrollTo(0, 0);
 }
 
+/* IDENTIFICATION */
 
-// --------------------------------------
-// IDENTIFICATION
-// --------------------------------------
+function identify() {
+  const username = document.getElementById("username").value.trim();
 
-function identify(event) {
-  event.preventDefault();
-
-  const name = document
-    .getElementById("nameInput")
-    .value
-    .trim();
-
-  if (!name) return;
-
-  showScreen(2);
-  startTerminal();
-}
-
-
-// --------------------------------------
-// TERMINAL ANIMÉ
-// --------------------------------------
-
-const terminalLines = [
-  "> CONNECTION ESTABLISHED.",
-  "> OPERATIVE DETECTED.",
-  "> CLASSIFIED DATA FOUND.",
-  "> DESTINATION: GENEVA.",
-  "> COUNTDOWN INITIATED...",
-  "> WAITING FOR AUTHORIZATION."
-];
-
-let terminalStarted = false;
-
-function startTerminal() {
-
-  if (terminalStarted) return;
-
-  terminalStarted = true;
-
-  const output = document.getElementById("terminalText");
-  let line = 0;
-
-  function writeLine() {
-
-    if (line >= terminalLines.length) return;
-
-    output.innerHTML += terminalLines[line] + "<br>";
-
-    line++;
-
-    setTimeout(writeLine, 650);
+  if (!username) {
+    showError("IDENTIFICATION FAILED: PLEASE ENTER A CODENAME.");
+    return;
   }
 
-  writeLine();
+  currentUser = username;
+  showScreen(2);
 }
 
-
-// --------------------------------------
-// COMPTE À REBOURS
-// 03 JUILLET 2027 À MINUIT - GENÈVE
-// Genève = UTC+2 à cette date
-// --------------------------------------
-
-const targetDate = new Date(
-  Date.UTC(2027, 6, 2, 22, 0, 0)
-).getTime();
-
+/* COMPTE À REBOURS */
 
 function updateCountdown() {
-
   const now = Date.now();
-  const distance = targetDate - now;
+  const difference = targetDate - now;
 
-  if (distance <= 0) {
-
+  if (difference <= 0) {
     document.getElementById("days").textContent = "000";
     document.getElementById("hours").textContent = "00";
     document.getElementById("minutes").textContent = "00";
     document.getElementById("seconds").textContent = "00";
-
     return;
   }
 
-  const days = Math.floor(
-    distance / (1000 * 60 * 60 * 24)
-  );
+  const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((difference / (1000 * 60)) % 60);
+  const seconds = Math.floor((difference / 1000) % 60);
 
-  const hours = Math.floor(
-    (distance / (1000 * 60 * 60)) % 24
-  );
-
-  const minutes = Math.floor(
-    (distance / (1000 * 60)) % 60
-  );
-
-  const seconds = Math.floor(
-    (distance / 1000) % 60
-  );
-
-  document.getElementById("days").textContent =
-    String(days).padStart(3, "0");
-
-  document.getElementById("hours").textContent =
-    String(hours).padStart(2, "0");
-
-  document.getElementById("minutes").textContent =
-    String(minutes).padStart(2, "0");
-
-  document.getElementById("seconds").textContent =
-    String(seconds).padStart(2, "0");
+  document.getElementById("days").textContent = String(days).padStart(3, "0");
+  document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+  document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+  document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
 }
 
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
-
-// --------------------------------------
-// DATE D'AUTORISATION
-// 25 DÉCEMBRE 2026 À MINUIT - LISBONNE
-// Lisbonne = UTC+0 en décembre
-// --------------------------------------
-
-const authorizationDate = new Date(
-  "2026-12-11T00:00:00+00:00"
-).getTime();
-
+/* DEMANDE D'ACCÈS */
 
 function requestAccess() {
-
-  if (Date.now() < authorizationDate) {
-
-    const denied = document.getElementById("denied");
-
-    denied.style.display = "block";
-
-    setTimeout(() => {
-      denied.style.display = "none";
-    }, 3500);
-
+  if (Date.now() < accessDate) {
+    showError("ACCESS LOCKED: AUTHORIZATION DATE NOT REACHED.");
     return;
   }
 
+  currentQuestion = 1;
   showScreen(3);
-
-  document.getElementById("answer0").focus();
 }
 
-
-// --------------------------------------
-// QUESTIONS DE SÉCURITÉ
-// --------------------------------------
-
-const correctAnswers = [
-
-  ["ambitieux"],
-
-  ["ines", "inês"],
-
-  ["03/07/27", "030727"]
-
-];
-
-const errorMessages = [
-  "ERROR 404: ANSWER NOT FOUND",
-  "WARNING: OPERATIVE NEEDS MORE TRAINING"
-];
-
-let errorCount = [0, 0, 0];
-
+/* NORMALISATION DES RÉPONSES */
 
 function normalizeAnswer(value) {
-
   return value
     .trim()
     .toLowerCase()
     .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "");
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]/g, "");
 }
 
+/* VÉRIFICATION DES QUESTIONS */
 
-function checkAnswer(event, questionIndex) {
-
-  event.preventDefault();
-
-  const input = document.getElementById(
-    "answer" + questionIndex
-  );
-
-  const error = document.getElementById(
-    "error" + questionIndex
-  );
-
+function checkAnswer(question) {
+  const input = document.getElementById("answer" + question);
   const answer = normalizeAnswer(input.value);
 
-  const validAnswers = correctAnswers[questionIndex]
-    .map(normalizeAnswer);
+  const correctAnswers = {
+    1: ["ambitieux"],
+    2: ["ines"],
+    3: ["030727", "03072027"]
+  };
 
-  if (validAnswers.includes(answer)) {
-
-    error.textContent = "> ACCESS CHECK PASSED.";
-
-    setTimeout(() => {
-
-      if (questionIndex === 2) {
-
-        showGranted();
-
-      } else {
-
-        showScreen(questionIndex + 4);
-
-        document
-          .getElementById("answer" + (questionIndex + 1))
-          .focus();
-
-      }
-
-    }, 650);
-
+  if (correctAnswers[question].includes(answer)) {
+    if (question === 3) {
+      showGranted();
+    } else {
+      currentQuestion = question + 1;
+      showScreen(question + 2);
+    }
   } else {
-
-    const message = errorMessages[
-      errorCount[questionIndex] % errorMessages.length
+    errorCount++;
+    const messages = [
+      "ERROR 404: ANSWER NOT FOUND",
+      "WARNING: OPERATIVE NEEDS MORE TRAINING",
+      "SYSTEM ALERT: THIS IS GETTING EMBARRASSING",
+      "ACCESS DENIED: THINK AGAIN!"
     ];
 
-    error.textContent = message;
-
-    errorCount[questionIndex]++;
-
+    const message = messages[(errorCount - 1) % messages.length];
+    showError(message);
     input.value = "";
-    input.focus();
-
   }
 }
 
+/* ÉCRAN D'ERREUR */
 
-// --------------------------------------
-// VALIDATION FINALE
-// --------------------------------------
+function showError(message) {
+  const overlay = document.getElementById("errorOverlay");
+  document.getElementById("errorMessage").textContent = message;
+
+  overlay.classList.add("show");
+
+  setTimeout(() => {
+    overlay.classList.remove("show");
+  }, 2600);
+}
+
+/* ACCÈS AUTORISÉ */
 
 function showGranted() {
-
   showScreen(6);
-
-  const lines = [
-
-    "> IDENTITY VERIFICATION: COMPLETE",
-
-    "> SECURITY QUESTIONS: 3/3 PASSED",
-
-    "> AUTHORIZATION LEVEL: APPROVED",
-
-    "",
-
-    "> ALL SECURITY CHECKS PASSED.",
-
-    "> ACCESS GRANTED."
-
-  ];
-
-  const output = document.getElementById("validationText");
-
-  const button = document.getElementById(
-    "openMessageButton"
-  );
-
-  let index = 0;
-
-  function nextLine() {
-
-    if (index >= lines.length) {
-
-      button.style.display = "block";
-
-      return;
-    }
-
-    output.innerHTML += lines[index] + "<br>";
-
-    index++;
-
-    setTimeout(nextLine, 650);
-  }
-
-  nextLine();
 }
 
+/* MESSAGE PERSONNEL */
 
-// --------------------------------------
-// MESSAGE ÉCRIT PROGRESSIVEMENT
-// --------------------------------------
+const personalMessage = [
+  { text: "Mon choupi d'amour,", emphasis: true },
+
+  { text: "Je sais que je ne suis pas toujours la personne qui t'encourage le plus à multiplier les activités, les séances de sport et tous les projets qui rythment ton quotidien. Il faut dire que toutes ces choses te prennent du temps, et que, de mon côté, je cherche toujours à en avoir davantage pour pouvoir en passer le plus possible avec toi." },
+
+  { text: "Mais tu le sais bien, la fan numéro un que tu pourras avoir dans ta vie, ce sera toujours moi. Je serai ta plus grande supportrice et je serai là pour t'encourager et te soutenir tout au long de ta vie." },
+
+  { text: "Parce que tes projets sont aussi les miens et parce que le sport fait pleinement partie de toi, j'ai envie que ce cadeau soit une manière de te montrer que je peux aussi t'encourager à poursuivre tes ambitions et à aller au bout de tes projets." },
+
+  { text: "Au-delà de ce cadeau, j'aimerais aussi te dire à quel point j'admire la personne que tu es. Ta manière de prendre soin de toi, de ton corps, de faire attention à ton alimentation, de rester actif et de toujours chercher à te dépasser sont autant de qualités que j'apprécie énormément chez toi. J'aime aussi cette ambition qui t'anime, ton esprit compétiteur, toujours dans la bonne humeur, et cette joie de vivre qui te caractérise tant. Ce sont des choses qui font de toi une personne exceptionnelle et que j'espère te voir conserver tout au long de ta vie. Je te souhaite de continuer à avoir mille projets, de nourrir tes envies, de relever de nouveaux défis et de toujours garder cette belle énergie qui te rend si particulier. Et j'espère avoir la chance de partager encore de très nombreuses années à tes côtés, en te voyant t'épanouir dans tout ce que tu entreprendras." },
+
+  { text: "Je voudrais aussi profiter de cette occasion pour te remercier pour tout ce que tu m'apportes au quotidien. Pour ta douceur, ton amour, toutes tes attentions et tous ces petits moments que tu m'accordes. Je mesure la chance que j'ai de t'avoir à mes côtés et j'espère pouvoir continuer à t'apporter autant de bonheur que tu m'en apportes. Je t'aime profondément et je suis tellement heureuse de pouvoir construire tous ces beaux projets de vie avec toi." },
+
+  { text: "J'espère sincèrement que ce cadeau te plaira et qu'il te permettra de te donner les moyens de réaliser tes ambitions. Je serai bien évidemment là pour t'accompagner tout au long de cette aventure, t'encourager dans les moments plus difficiles et partager avec toi une partie de cette belle préparation. Je me réjouis déjà à l'idée de partager certains entraînements avec toi !" },
+
+  { text: "Je te souhaite beaucoup de courage, de motivation et surtout beaucoup de plaisir dans ce nouveau projet." },
+
+  { text: "Je te donne rendez-vous le 3 juillet 2027 pour LE TRIATHLON DE GENÈVE !", emphasis: true },
+
+  { text: "Je t'aime fort ❤️", emphasis: true }
+];
 
 function openMessage() {
-
   showScreen(7);
 
-  const source = document.getElementById("messageSource");
+  const display = document.getElementById("messageDisplay");
+  const button = document.getElementById("giftButton");
+  const footer = document.getElementById("messageFooter");
 
-  const destination = document.getElementById("typedMessage");
+  display.innerHTML = "";
+  button.style.display = "none";
+  footer.style.display = "none";
 
-  const cursor = document.getElementById("messageCursor");
+  let paragraphIndex = 0;
 
-  destination.innerHTML = "";
-
-  cursor.style.display = "inline-block";
-
-  const sourceNodes = Array.from(source.childNodes);
-
-  let nodeIndex = 0;
-
-
-  function typeNext() {
-
-    if (nodeIndex >= sourceNodes.length) {
-
-      cursor.style.display = "none";
-
+  function typeParagraph() {
+    if (paragraphIndex >= personalMessage.length) {
+      button.style.display = "block";
+      footer.style.display = "block";
       return;
     }
 
-    const originalNode = sourceNodes[nodeIndex];
+    const item = personalMessage[paragraphIndex];
+    const paragraph = document.createElement("p");
 
-
-    // Ignorer les espaces entre les paragraphes
-
-    if (
-      originalNode.nodeType === Node.TEXT_NODE &&
-      !originalNode.textContent.trim()
-    ) {
-
-      nodeIndex++;
-
-      typeNext();
-
-      return;
+    if (item.emphasis) {
+      paragraph.classList.add("emphasis");
     }
 
+    display.appendChild(paragraph);
 
-    // Texte simple
+    const characters = Array.from(item.text);
+    let characterIndex = 0;
 
-    if (originalNode.nodeType === Node.TEXT_NODE) {
+    function typeCharacter() {
+      if (characterIndex < characters.length) {
+        paragraph.textContent += characters[characterIndex];
+        characterIndex++;
 
-      const text = Array.from(originalNode.textContent);
+        display.scrollIntoView({ block: "end", behavior: "smooth" });
 
-      const outputNode = document.createTextNode("");
-
-      destination.appendChild(outputNode);
-
-      let characterIndex = 0;
-
-      function typeCharacter() {
-
-        if (characterIndex < text.length) {
-
-          outputNode.textContent += text[characterIndex];
-
-          characterIndex++;
-
-          setTimeout(typeCharacter, 22);
-
-        } else {
-
-          nodeIndex++;
-
-          typeNext();
-
-        }
+        setTimeout(typeCharacter, 23);
+      } else {
+        paragraphIndex++;
+        setTimeout(typeParagraph, 250);
       }
-
-      typeCharacter();
-
-      return;
     }
 
-
-    // Paragraphes et passages en gras
-
-    if (originalNode.nodeType === Node.ELEMENT_NODE) {
-
-      const clone = originalNode.cloneNode(false);
-
-      destination.appendChild(clone);
-
-      const text = Array.from(originalNode.textContent);
-
-      let characterIndex = 0;
-
-      function typeElement() {
-
-        if (characterIndex < text.length) {
-
-          clone.textContent += text[characterIndex];
-
-          characterIndex++;
-
-          setTimeout(typeElement, 22);
-
-        } else {
-
-          nodeIndex++;
-
-          typeNext();
-
-        }
-      }
-
-      typeElement();
-
-      return;
-    }
-
-    nodeIndex++;
-
-    typeNext();
+    typeCharacter();
   }
 
-  typeNext();
+  typeParagraph();
 }
 
+/* RÉVÉLATION DU CADEAU */
+
+function openGift() {
+  showScreen(8);
+}
 </script>
 
 </body>
 </html>
-
-
